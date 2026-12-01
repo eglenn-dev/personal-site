@@ -60,6 +60,7 @@
     "flatted": "^3.4.0",
     "brace-expansion": "^2.0.2",
     "picomatch": "^4.0.4",
-    "postcss": "^8.5.14"
+    "postcss": "^8.5.14",
+    "cross-spawn": "^7.1.2"
   }
 }
