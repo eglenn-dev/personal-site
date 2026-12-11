@@ -1,10 +1,19 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
+import {
+    Bowlby_One,
+    Bricolage_Grotesque,
+    IBM_Plex_Mono,
+    Inter,
+    JetBrains_Mono,
+    Rubik,
+} from "next/font/google";
 import "./globals.css";
+import "./fun-mode.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import Navbar from "@/components/navbar";
 import { Footer, FooterSkeleton } from "@/components/footer";
 import { CommandPaletteProvider } from "@/components/command-palette-provider";
+import { FunMode, funModeInitScript } from "@/components/fun-mode";
 import GoogleAnalytics from "@/components/analytics";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -28,6 +37,26 @@ const bricolage = Bricolage_Grotesque({
 const jetbrainsMono = JetBrains_Mono({
     subsets: ["latin"],
     variable: "--font-jetbrains-mono",
+});
+
+// Fun mode fonts (see components/fun-mode.tsx). Not preloaded: browsers only
+// download them once fun mode actually uses them.
+const funSans = Rubik({
+    subsets: ["latin"],
+    variable: "--font-fun-sans",
+    preload: false,
+});
+const funDisplay = Bowlby_One({
+    weight: "400",
+    subsets: ["latin"],
+    variable: "--font-fun-display",
+    preload: false,
+});
+const funMono = IBM_Plex_Mono({
+    weight: ["400", "500", "600"],
+    subsets: ["latin"],
+    variable: "--font-fun-mono",
+    preload: false,
 });
 
 export const metadata: Metadata = {
@@ -99,9 +128,12 @@ export default function RootLayout({
             <head>
                 <PersonJsonLd />
                 <WebSiteJsonLd />
+                <script
+                    dangerouslySetInnerHTML={{ __html: funModeInitScript }}
+                />
             </head>
             <body
-                className={`${inter.variable} ${bricolage.variable} ${jetbrainsMono.variable} font-sans`}
+                className={`${inter.variable} ${bricolage.variable} ${jetbrainsMono.variable} ${funSans.variable} ${funDisplay.variable} ${funMono.variable} font-sans`}
             >
                 <NuqsAdapter>
                     <TooltipProvider delayDuration={400}>
@@ -113,6 +145,7 @@ export default function RootLayout({
                         >
                             <div className="flex flex-col min-h-screen">
                                 <Navbar />
+                                <FunMode />
                                 <CommandPaletteProvider />
                                 <main className="grow">{children}</main>
                                 <Suspense fallback={<FooterSkeleton />}>

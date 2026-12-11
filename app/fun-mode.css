@@ -1,0 +1,923 @@
+/*
+ * Fun mode: a hidden theme unlocked by typing "fun" anywhere on the site
+ * (see components/fun-mode.tsx). Loud, chunky, neo-brutalist: paper and
+ * violet, hard offset shadows, thick black outlines, stickers everywhere.
+ *
+ * Every rule is scoped to :root.fun-mode, and this file is unlayered, so it
+ * wins over Tailwind utilities without needing !important.
+ */
+
+:root {
+    --fun-paper: #efefef;
+    --fun-violet: #311a54;
+    --fun-deep: #181225;
+    --fun-blurple: #724eff;
+    --fun-pink: #ff4bc1;
+    --fun-lime: #a3e81c;
+    --fun-yellow: #fabd01;
+    --fun-orange: #ff7d00;
+    --fun-ink: #000;
+    --fun-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+:root.fun-mode {
+    --fun-shadow-color: var(--fun-ink);
+    --fun-shadow-sm: 0.25rem 0.25rem 0 0 var(--fun-shadow-color);
+    --fun-shadow-md: 0.5rem 0.5rem 0 0 var(--fun-shadow-color);
+    --fun-shadow-lg: 0.75rem 0.75rem 0 0 var(--fun-shadow-color);
+    --fun-dots: color-mix(in srgb, var(--fun-violet) 16%, transparent);
+
+    --background: var(--fun-paper);
+    --foreground: var(--fun-violet);
+    --card: #fff;
+    --card-foreground: var(--fun-violet);
+    --popover: #fff;
+    --popover-foreground: var(--fun-violet);
+    --primary: var(--fun-violet);
+    --primary-foreground: #fff;
+    --secondary: #e7e0ff;
+    --secondary-foreground: var(--fun-violet);
+    --muted: #e4dff0;
+    --muted-foreground: #5e4d7e;
+    --accent: #e7e0ff;
+    --accent-foreground: var(--fun-violet);
+    --border: var(--fun-ink);
+    --input: var(--fun-ink);
+    --ring: var(--fun-blurple);
+    --brand: var(--fun-pink);
+    --radius: 0.625rem;
+
+    color-scheme: light;
+    scrollbar-color: var(--fun-blurple) var(--fun-paper);
+}
+
+:root.fun-mode.dark {
+    --fun-shadow-color: var(--fun-blurple);
+    --fun-dots: color-mix(in srgb, #fff 9%, transparent);
+
+    --background: var(--fun-deep);
+    --foreground: #f6f6f8;
+    --card: var(--fun-violet);
+    --card-foreground: #f6f6f8;
+    --popover: var(--fun-violet);
+    --popover-foreground: #f6f6f8;
+    --primary: #fff;
+    --primary-foreground: var(--fun-deep);
+    --secondary: #3d2468;
+    --secondary-foreground: #f6f6f8;
+    --muted: #2b1d45;
+    --muted-foreground: #c9bbea;
+    --accent: #3d2468;
+    --accent-foreground: #f6f6f8;
+
+    color-scheme: dark;
+    scrollbar-color: var(--fun-blurple) var(--fun-deep);
+}
+
+/* ---------- Base ---------- */
+
+:root.fun-mode body {
+    /* Swap the site's fonts everywhere they're referenced. */
+    --font-inter: var(--font-fun-sans);
+    --font-bricolage: var(--font-fun-sans);
+    --font-jetbrains-mono: var(--font-fun-mono);
+
+    background-color: var(--background);
+    background-image: radial-gradient(var(--fun-dots) 1.2px, transparent 1.6px);
+    background-size: 22px 22px;
+}
+
+:root.fun-mode ::selection {
+    background: var(--fun-lime);
+    color: #000;
+}
+
+:root.fun-mode :focus-visible {
+    outline: 4px solid var(--fun-blurple);
+    outline-offset: 2px;
+}
+
+:root.fun-mode h1,
+:root.fun-mode main h2 {
+    font-family: var(--font-fun-display), Impact, "Arial Narrow Bold", sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.005em;
+    line-height: 1.02;
+}
+
+:root.fun-mode h1 {
+    color: var(--foreground);
+    text-shadow: 0.055em 0.055em 0 var(--fun-pink);
+}
+
+:root.fun-mode.dark h1 {
+    text-shadow: 0.055em 0.055em 0 var(--fun-blurple);
+}
+
+:root.fun-mode main h2 {
+    color: var(--foreground);
+}
+
+:root.fun-mode :is(h3, h4, h5, h6) {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+/* The rule next to section headings on the home page becomes a dashed tape. */
+:root.fun-mode main h2 > span[aria-hidden].h-px {
+    height: 5px;
+    border-radius: 999px;
+    background: repeating-linear-gradient(
+        90deg,
+        var(--foreground) 0 12px,
+        transparent 12px 20px
+    );
+}
+
+/* ---------- Navbar ---------- */
+
+:root.fun-mode nav[data-site-nav] {
+    background: var(--fun-deep);
+    border-bottom: 3px solid var(--fun-ink);
+    color: #fff;
+}
+
+:root.fun-mode nav[data-site-nav] a {
+    border: 2px solid transparent;
+    border-radius: 999px;
+    color: #e6dcff;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 12px;
+    transition:
+        transform 0.15s var(--fun-ease),
+        background-color 0.15s;
+}
+
+:root.fun-mode nav[data-site-nav] a:hover {
+    background: rgb(255 255 255 / 0.12);
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+:root.fun-mode nav[data-site-nav] a.bg-muted {
+    background: var(--fun-lime);
+    border-color: var(--fun-ink);
+    color: #000;
+    box-shadow: 0.2rem 0.2rem 0 0 var(--fun-ink);
+}
+
+:root.fun-mode nav[data-site-nav] [data-slot="button"][data-variant="ghost"] {
+    color: #fff;
+}
+
+:root.fun-mode nav[data-site-nav] [data-slot="button"][data-variant="ghost"]:hover {
+    background: rgb(255 255 255 / 0.12);
+}
+
+:root.fun-mode nav[data-site-nav] [data-slot="button"][data-variant="outline"] {
+    box-shadow: 0.2rem 0.2rem 0 0 var(--fun-blurple);
+}
+
+/* ---------- Buttons ---------- */
+
+:root.fun-mode [data-slot="button"] {
+    border: 3px solid var(--fun-ink);
+    border-radius: 0.625rem;
+    font-weight: 700;
+    box-shadow: var(--fun-shadow-sm);
+    transition:
+        transform 0.15s var(--fun-ease),
+        box-shadow 0.15s var(--fun-ease),
+        background-color 0.15s;
+}
+
+:root.fun-mode [data-slot="button"]:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 0.375rem 0.375rem 0 0 var(--fun-shadow-color);
+}
+
+:root.fun-mode [data-slot="button"]:active {
+    transform: translate(0.25rem, 0.25rem);
+    box-shadow: 0 0 0 0 var(--fun-shadow-color);
+}
+
+:root.fun-mode [data-slot="button"][data-variant="default"] {
+    background: var(--fun-blurple);
+    color: #fff;
+}
+
+:root.fun-mode [data-slot="button"][data-variant="default"]:hover {
+    background: #8467ff;
+}
+
+:root.fun-mode [data-slot="button"]:is([data-variant="outline"], [data-variant="secondary"]) {
+    background: #fff;
+    color: var(--fun-violet);
+}
+
+:root.fun-mode [data-slot="button"]:is([data-variant="outline"], [data-variant="secondary"]):hover {
+    background: var(--fun-lime);
+    color: #000;
+}
+
+:root.fun-mode [data-slot="button"]:is([data-variant="ghost"], [data-variant="link"]) {
+    border-color: transparent;
+    box-shadow: none;
+}
+
+:root.fun-mode [data-slot="button"]:is([data-variant="ghost"], [data-variant="link"]):is(:hover, :active) {
+    transform: none;
+    box-shadow: none;
+}
+
+:root.fun-mode [data-slot="button"] [data-slot="kbd"],
+:root.fun-mode [data-slot="kbd"] {
+    border: 2px solid currentColor;
+    border-radius: 0.3rem;
+    background: transparent;
+    font-family: var(--font-fun-mono), monospace;
+    font-weight: 600;
+}
+
+/* ---------- Cards & boxes ---------- */
+
+:root.fun-mode
+    :is(
+        [data-slot="card"],
+        main .rounded-xl.border:not([data-slot]),
+        main .rounded-2xl.border:not([data-slot]),
+        main .rounded-lg.border:not([data-slot])
+    ) {
+    border: 3px solid var(--fun-ink);
+    border-radius: 0.75rem;
+    box-shadow: var(--fun-shadow-md);
+}
+
+:root.fun-mode a:has(> [data-slot="card"]) > [data-slot="card"],
+:root.fun-mode a[data-slot="card"] {
+    transition:
+        transform 0.2s var(--fun-ease),
+        box-shadow 0.2s var(--fun-ease);
+}
+
+:root.fun-mode a:hover > [data-slot="card"],
+:root.fun-mode a[data-slot="card"]:hover {
+    transform: translate(-3px, -3px) rotate(-0.4deg);
+    box-shadow: var(--fun-shadow-lg);
+}
+
+/* Home: tech stack tiles become a tilted, multi-color sticker sheet. */
+:root.fun-mode #tech-stack [data-slot="card"] {
+    color: #000;
+    transition: transform 0.2s var(--fun-ease);
+}
+
+:root.fun-mode #tech-stack [data-slot="card"] :is(h3, p) {
+    color: #000;
+}
+
+:root.fun-mode #tech-stack [data-slot="card"]:nth-child(5n + 1) {
+    background: var(--fun-lime);
+    rotate: -3deg;
+}
+:root.fun-mode #tech-stack [data-slot="card"]:nth-child(5n + 2) {
+    background: var(--fun-pink);
+    rotate: 2deg;
+}
+:root.fun-mode #tech-stack [data-slot="card"]:nth-child(5n + 3) {
+    background: var(--fun-yellow);
+    rotate: -1.5deg;
+}
+:root.fun-mode #tech-stack [data-slot="card"]:nth-child(5n + 4) {
+    background: #fff;
+    rotate: 3deg;
+}
+:root.fun-mode #tech-stack [data-slot="card"]:nth-child(5n + 5) {
+    background: #b9a6ff;
+    rotate: -2deg;
+}
+
+:root.fun-mode #tech-stack [data-slot="card"]:hover {
+    rotate: 0deg;
+    transform: scale(1.08);
+}
+
+/* Tight tile labels: Rubik runs a little wider than Inter. */
+:root.fun-mode #tech-stack [data-slot="card"] h3 {
+    font-size: 0.75rem;
+    letter-spacing: -0.02em;
+}
+
+/* Home: contribution heat map swaps GitHub green for the fun palette. */
+:root.fun-mode #stats .bg-gray-200 {
+    background: var(--muted);
+}
+:root.fun-mode #stats .bg-green-300 {
+    background: #c9bbff;
+}
+:root.fun-mode #stats .bg-green-500 {
+    background: #9b80ff;
+}
+:root.fun-mode #stats .bg-green-700 {
+    background: var(--fun-blurple);
+}
+:root.fun-mode #stats .bg-green-800 {
+    background: var(--fun-lime);
+}
+
+/* Home: the featured project panel goes full lime. */
+:root.fun-mode #featured-project > div {
+    background: var(--fun-lime);
+    color: #000;
+}
+
+:root.fun-mode #featured-project > div p {
+    color: #111;
+}
+
+:root.fun-mode #featured-project > div img {
+    filter: brightness(0);
+}
+
+/* ---------- Badges, inputs, misc controls ---------- */
+
+:root.fun-mode [data-slot="badge"] {
+    height: auto;
+    padding: 0.15rem 0.6rem;
+    border: 2px solid var(--fun-ink);
+    border-radius: 999px;
+    background: var(--fun-yellow);
+    color: #000;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+:root.fun-mode [data-slot="badge"]:nth-child(3n + 2) {
+    background: var(--fun-lime);
+}
+
+:root.fun-mode [data-slot="badge"]:nth-child(3n) {
+    background: var(--fun-pink);
+}
+
+:root.fun-mode :is([data-slot="input"], [data-slot="textarea"], main select) {
+    border: 3px solid var(--fun-ink);
+    border-radius: 0.625rem;
+    background: var(--card);
+    box-shadow: var(--fun-shadow-sm);
+}
+
+:root.fun-mode :is([data-slot="input"], [data-slot="textarea"]):focus-visible {
+    outline: 4px solid var(--fun-blurple);
+    outline-offset: 2px;
+    box-shadow: var(--fun-shadow-sm);
+}
+
+:root.fun-mode [data-slot="checkbox"] {
+    border: 2px solid var(--fun-ink);
+    background: var(--card);
+}
+
+:root.fun-mode [data-slot="checkbox"][aria-checked="true"] {
+    background: var(--fun-blurple);
+    color: #fff;
+}
+
+:root.fun-mode [data-slot="separator"] {
+    background: var(--fun-ink);
+    height: 3px;
+}
+
+:root.fun-mode.dark [data-slot="separator"] {
+    background: var(--fun-blurple);
+}
+
+/* ---------- Dialogs, popovers, tooltips ---------- */
+
+:root.fun-mode [data-slot="dialog-overlay"] {
+    background: rgb(49 26 84 / 0.55);
+}
+
+:root.fun-mode [data-slot="dialog-content"] {
+    border: 3px solid var(--fun-ink);
+    border-radius: 0.875rem;
+    box-shadow: var(--fun-shadow-lg);
+}
+
+:root.fun-mode :is([data-slot="tooltip-content"], [data-slot="hover-card-content"]) {
+    border: 2px solid var(--fun-ink);
+    box-shadow: var(--fun-shadow-sm);
+}
+
+/* ---------- Long-form content ---------- */
+
+:root.fun-mode main article a:not([data-slot]) {
+    color: var(--fun-blurple);
+    font-weight: 600;
+    text-decoration-line: underline;
+    text-decoration-color: var(--fun-pink);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 4px;
+}
+
+:root.fun-mode.dark main article a:not([data-slot]) {
+    color: #b9a6ff;
+}
+
+:root.fun-mode main article a:not([data-slot]):hover {
+    background: var(--fun-lime);
+    color: #000;
+    text-decoration-color: #000;
+}
+
+:root.fun-mode main :not(pre) > code {
+    border: 0;
+    border-radius: 0.35rem;
+    background: var(--fun-blurple);
+    color: #fff;
+    padding: 0.1em 0.4em;
+}
+
+:root.fun-mode main pre {
+    background: var(--fun-deep);
+    color: #f6f6f8;
+}
+
+:root.fun-mode main article :is(img, video) {
+    border: 3px solid var(--fun-ink);
+    border-radius: 0.75rem;
+    box-shadow: var(--fun-shadow-md);
+}
+
+:root.fun-mode main blockquote {
+    border-left: 6px solid var(--fun-pink);
+    background: var(--card);
+    border-radius: 0 0.625rem 0.625rem 0;
+    padding: 0.75rem 1rem;
+}
+
+:root.fun-mode mark.text-highlight,
+:root.fun-mode ::target-text {
+    background: var(--fun-lime);
+    color: #000;
+}
+
+/* ---------- Footer: deep purple slab with a skewed top edge ---------- */
+
+:root.fun-mode footer {
+    margin-top: 3rem;
+    padding-top: 2.25rem;
+    border-top: 0;
+    background: var(--fun-deep);
+    color: #fff;
+    clip-path: polygon(0 2.25rem, 100% 0, 100% 100%, 0 100%);
+}
+
+:root.fun-mode.dark footer {
+    background: var(--fun-blurple);
+}
+
+:root.fun-mode footer :is(p, a) {
+    color: #e6dcff;
+}
+
+:root.fun-mode footer a:hover {
+    background: var(--fun-lime);
+    color: #000;
+}
+
+/* ---------- Ticker (in-flow, just under the navbar) ---------- */
+
+.fun-ticker {
+    position: relative;
+    height: 6rem;
+    overflow: clip;
+    pointer-events: none;
+    user-select: none;
+}
+
+.fun-ticker__strip {
+    position: absolute;
+    left: -2%;
+    width: 104%;
+    display: flex;
+    overflow: hidden;
+    border-block: 3px solid var(--fun-ink);
+    font-family: var(--font-fun-display), Impact, sans-serif;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.fun-ticker__strip--front {
+    top: 1.75rem;
+    background: var(--fun-lime);
+    color: #000;
+    rotate: -1.6deg;
+    font-size: 1.15rem;
+    box-shadow: 0 0.3rem 0 0 var(--fun-ink);
+    z-index: 1;
+}
+
+.fun-ticker__strip--back {
+    top: 1.9rem;
+    background: var(--fun-pink);
+    color: #000;
+    rotate: 1.4deg;
+    font-size: 0.85rem;
+}
+
+.fun-ticker__track {
+    display: flex;
+    flex-shrink: 0;
+    animation: fun-ticker 38s linear infinite;
+}
+
+.fun-ticker__track--reverse {
+    animation-direction: reverse;
+    animation-duration: 52s;
+}
+
+.fun-ticker__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.1rem;
+    padding: 0.45rem 0 0.45rem 1.1rem;
+}
+
+.fun-ticker__bug {
+    width: 1.5rem;
+    height: auto;
+    color: var(--fun-violet);
+}
+
+.fun-ticker__star {
+    color: #fff;
+    -webkit-text-stroke: 1.5px #000;
+}
+
+@keyframes fun-ticker {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* ---------- Stickers (fixed, only where there's empty gutter space) ---------- */
+
+.fun-stickers {
+    display: none;
+}
+
+@media (min-width: 1560px) {
+    .fun-stickers {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+    }
+}
+
+.fun-sticker {
+    position: absolute;
+    height: auto;
+    filter: drop-shadow(0.3rem 0.3rem 0 var(--fun-ink));
+    animation: fun-float 6s ease-in-out infinite;
+}
+
+.fun-sticker--burst {
+    top: 24%;
+    left: 2.5rem;
+    width: 110px;
+    color: var(--fun-yellow);
+    --fun-tilt: -12deg;
+}
+
+.fun-sticker--bug {
+    top: 58%;
+    left: 4rem;
+    width: 84px;
+    color: var(--fun-blurple);
+    --fun-tilt: 8deg;
+    animation-delay: -2s;
+}
+
+.fun-sticker--squiggle {
+    bottom: 9%;
+    left: 2rem;
+    width: 120px;
+    color: var(--fun-pink);
+    --fun-tilt: -6deg;
+    animation-delay: -4s;
+}
+
+.fun-sticker--smiley {
+    top: 20%;
+    right: 3rem;
+    width: 96px;
+    color: var(--fun-lime);
+    --fun-tilt: 10deg;
+    animation-delay: -1s;
+}
+
+.fun-sticker--bolt {
+    top: 50%;
+    right: 4.5rem;
+    width: 58px;
+    color: var(--fun-orange);
+    --fun-tilt: -10deg;
+    animation-delay: -3s;
+}
+
+.fun-sticker--bug-2 {
+    bottom: 12%;
+    right: 3rem;
+    width: 70px;
+    color: var(--fun-pink);
+    --fun-tilt: -14deg;
+    animation-delay: -5s;
+}
+
+:root.fun-mode.dark .fun-sticker {
+    filter: drop-shadow(0.3rem 0.3rem 0 var(--fun-blurple));
+}
+
+:root.fun-mode.dark .fun-sticker--bug {
+    color: #b9a6ff;
+}
+
+@keyframes fun-float {
+    0%,
+    100% {
+        transform: translateY(0) rotate(var(--fun-tilt, 0deg));
+    }
+    50% {
+        transform: translateY(-12px) rotate(calc(var(--fun-tilt, 0deg) * -0.5));
+    }
+}
+
+/* ---------- Cursor: chunky arrow, lime pointing hand on clickables ---------- */
+
+:root.fun-mode {
+    --fun-cursor: url("/fun-mode/cursor-arrow.svg") 4 3, auto;
+    --fun-cursor-pointer: url("/fun-mode/cursor-hand.svg") 10 2, pointer;
+}
+
+:root.fun-mode,
+:root.fun-mode body {
+    cursor: var(--fun-cursor);
+}
+
+:root.fun-mode
+    :is(
+        a[href],
+        button,
+        summary,
+        select,
+        label[for],
+        [role="button"],
+        [role="checkbox"],
+        [role="option"],
+        [role="menuitem"],
+        [role="tab"],
+        [data-slot="button"],
+        .cursor-pointer
+    ) {
+    cursor: var(--fun-cursor-pointer);
+}
+
+/* Typing still gets a normal text cursor. */
+:root.fun-mode
+    :is(
+        input:not([type="checkbox"], [type="radio"], [type="button"], [type="submit"], [type="range"]),
+        textarea,
+        [contenteditable="true"]
+    ) {
+    cursor: text;
+}
+
+:root.fun-mode :is(:disabled, [aria-disabled="true"]) {
+    cursor: not-allowed;
+}
+
+/* ---------- Exit button ---------- */
+
+.fun-exit {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 40;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 0.9rem;
+    border: 3px solid var(--fun-ink);
+    border-radius: 999px;
+    background: var(--fun-pink);
+    color: #000;
+    font-family: var(--font-fun-sans), sans-serif;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    box-shadow: var(--fun-shadow-sm);
+    cursor: pointer;
+    rotate: -2deg;
+    transition:
+        transform 0.15s var(--fun-ease),
+        box-shadow 0.15s var(--fun-ease);
+}
+
+.fun-exit:hover {
+    transform: translate(-2px, -2px) rotate(2deg);
+    box-shadow: 0.4rem 0.4rem 0 0 var(--fun-shadow-color, #000);
+}
+
+.fun-exit:active {
+    transform: translate(0.25rem, 0.25rem);
+    box-shadow: none;
+}
+
+@media (max-width: 640px) {
+    .fun-exit {
+        right: 0.75rem;
+        bottom: 0.75rem;
+        padding: 0.35rem 0.65rem;
+        font-size: 0.65rem;
+    }
+
+    :root.fun-mode nav[data-site-nav] a {
+        font-size: 11px;
+        letter-spacing: 0.01em;
+    }
+}
+
+/* ---------- Entrance wobble ---------- */
+
+:root.fun-mode-entering main {
+    animation: fun-enter 0.8s var(--fun-ease);
+}
+
+@keyframes fun-enter {
+    0% {
+        transform: scale(0.96) rotate(-0.6deg);
+        opacity: 0.4;
+    }
+    60% {
+        transform: scale(1.01) rotate(0.3deg);
+        opacity: 1;
+    }
+    100% {
+        transform: none;
+    }
+}
+
+/* ---------- The invite modal (styled whether or not fun mode is on) ---------- */
+
+.fun-invite {
+    overflow: visible;
+    border: 3px solid #000;
+    border-radius: 1rem;
+    background: #fff;
+    color: var(--fun-violet);
+    box-shadow: 0.6rem 0.6rem 0 0 var(--fun-blurple);
+    font-family: var(--font-fun-sans), var(--font-inter), sans-serif;
+    padding: 2rem 1.75rem 1.5rem;
+}
+
+.fun-invite__burst {
+    position: absolute;
+    top: -2.75rem;
+    right: -1.75rem;
+    width: 100px;
+    height: auto;
+    color: var(--fun-yellow);
+    rotate: 12deg;
+    filter: drop-shadow(0.25rem 0.25rem 0 #000);
+    animation: fun-spin-in 0.6s var(--fun-ease);
+}
+
+.fun-invite__bug {
+    position: absolute;
+    bottom: -1.25rem;
+    left: -1.25rem;
+    width: 56px;
+    height: auto;
+    color: var(--fun-pink);
+    rotate: -12deg;
+    filter: drop-shadow(0.2rem 0.2rem 0 #000);
+}
+
+.fun-invite__eyebrow {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.5rem;
+    padding: 0.2rem 0.65rem;
+    border: 2px solid #000;
+    border-radius: 999px;
+    background: var(--fun-lime);
+    color: #000;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.fun-invite .fun-invite__title {
+    font-family: var(--font-fun-display), Impact, sans-serif;
+    font-size: 2.1rem;
+    font-weight: 400;
+    line-height: 1.05;
+    text-transform: uppercase;
+    color: var(--fun-violet);
+    text-shadow: 0.06em 0.06em 0 var(--fun-pink);
+}
+
+.fun-invite .fun-invite__copy {
+    margin-top: 0.4rem;
+    color: #4b3b69;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.fun-invite__actions {
+    margin-top: 0.25rem;
+    gap: 0.75rem;
+}
+
+.fun-invite__button {
+    padding: 0.6rem 1.1rem;
+    border: 3px solid #000;
+    border-radius: 0.625rem;
+    font-weight: 800;
+    font-size: 0.9rem;
+    box-shadow: 0.25rem 0.25rem 0 0 #000;
+    cursor: pointer;
+    transition:
+        transform 0.15s var(--fun-ease),
+        box-shadow 0.15s var(--fun-ease),
+        background-color 0.15s;
+}
+
+.fun-invite__button:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 0.375rem 0.375rem 0 0 #000;
+}
+
+.fun-invite__button:active {
+    transform: translate(0.25rem, 0.25rem);
+    box-shadow: none;
+}
+
+.fun-invite__button:focus-visible {
+    outline: 4px solid var(--fun-blurple);
+    outline-offset: 2px;
+}
+
+.fun-invite__button--primary {
+    background: var(--fun-blurple);
+    color: #fff;
+}
+
+.fun-invite__button--ghost {
+    background: #fff;
+    color: var(--fun-violet);
+}
+
+.fun-invite__button--ghost:hover {
+    background: var(--fun-lime);
+    color: #000;
+}
+
+@keyframes fun-spin-in {
+    from {
+        transform: scale(0) rotate(-120deg);
+    }
+    to {
+        transform: none;
+    }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .fun-ticker__track,
+    .fun-sticker,
+    .fun-invite__burst,
+    :root.fun-mode-entering main {
+        animation: none;
+    }
+
+    :root.fun-mode
+        :is([data-slot="button"], [data-slot="card"], #tech-stack [data-slot="card"]):hover,
+    .fun-exit:hover,
+    .fun-invite__button:hover {
+        transform: none;
+    }
+}
