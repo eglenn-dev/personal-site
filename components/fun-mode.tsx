@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { PartyPopper, X } from "lucide-react";
 import {
     Dialog,
@@ -14,6 +14,15 @@ import {
 const STORAGE_KEY = "fun-mode";
 const CLASS_NAME = "fun-mode";
 const SECRET = "fun";
+// Touch devices have no keyboard to type the secret, so tapping any element
+// marked data-fun-trigger (the name on the home page) this many times in
+// quick succession opens the prompt too.
+const TRIGGER_SELECTOR = "[data-fun-trigger]";
+const TAPS_NEEDED = 5;
+const MAX_TAP_GAP_MS = 600;
+// Extra taps right after the prompt opens land on the overlay; ignore them
+// for a moment so overshooting doesn't instantly dismiss the prompt.
+const OUTSIDE_TAP_GRACE_MS = 800;
 
 /**
  * Runs in <head> before first paint so a returning visitor doesn't see a flash
@@ -250,8 +259,13 @@ export function FunMode() {
         getServerSnapshot,
     );
     const [promptOpen, setPromptOpen] = useState(false);
+    const promptOpenedAt = useRef(0);
 
     useEffect(() => {
+        // Don't stack on top of another open dialog (e.g. the command palette).
+        const dialogOpen = () =>
+            document.querySelector('[role="dialog"]') !== null;
+
         let buffer = "";
         const handleKeyDown = (event: KeyboardEvent) => {
             if (event.metaKey || event.ctrlKey || event.altKey) return;
@@ -260,8 +274,7 @@ export function FunMode() {
                 buffer = "";
                 return;
             }
-            // Don't stack on top of another open dialog (e.g. the command palette).
-            if (document.querySelector('[role="dialog"]')) return;
+            if (dialogOpen()) return;
 
             buffer = (buffer + event.key.toLowerCase()).slice(-SECRET.length);
             if (buffer === SECRET) {
@@ -270,8 +283,39 @@ export function FunMode() {
             }
         };
 
+        let taps = 0;
+        let lastTapAt = 0;
+        const isTrigger = (target: EventTarget | null) =>
+            target instanceof Element &&
+            target.closest(TRIGGER_SELECTOR) !== null;
+
+        const handleClick = (event: MouseEvent) => {
+            if (!isTrigger(event.target)) return;
+            const now = performance.now();
+            taps = now - lastTapAt <= MAX_TAP_GAP_MS ? taps + 1 : 1;
+            lastTapAt = now;
+            if (taps >= TAPS_NEEDED && !dialogOpen()) {
+                taps = 0;
+                promptOpenedAt.current = now;
+                setPromptOpen(true);
+            }
+        };
+
+        // Rapid clicks would otherwise select the name's text with a mouse.
+        const handleMouseDown = (event: MouseEvent) => {
+            if (event.detail > 1 && isTrigger(event.target)) {
+                event.preventDefault();
+            }
+        };
+
         window.addEventListener("keydown", handleKeyDown);
-        return () => window.removeEventListener("keydown", handleKeyDown);
+        document.addEventListener("click", handleClick);
+        document.addEventListener("mousedown", handleMouseDown);
+        return () => {
+            window.removeEventListener("keydown", handleKeyDown);
+            document.removeEventListener("click", handleClick);
+            document.removeEventListener("mousedown", handleMouseDown);
+        };
     }, []);
 
     const confirm = () => {
@@ -296,7 +340,17 @@ export function FunMode() {
                 </>
             )}
             <Dialog open={promptOpen} onOpenChange={setPromptOpen}>
-                <DialogContent className="fun-invite" showCloseButton={false}>
+                <DialogContent
+                    className="fun-invite"
+                    showCloseButton={false}
+                    onPointerDownOutside={(event) => {
+                        const sinceOpen =
+                            performance.now() - promptOpenedAt.current;
+                        if (sinceOpen < OUTSIDE_TAP_GRACE_MS) {
+                            event.preventDefault();
+                        }
+                    }}
+                >
                     <Starburst
                         label={active ? "BYE?" : "FUN?"}
                         className="fun-invite__burst"
@@ -314,8 +368,8 @@ export function FunMode() {
                         </DialogTitle>
                         <DialogDescription className="fun-invite__copy">
                             {active
-                                ? "The site will go back to its usual calm self. You can always type “fun” again to come back."
-                                : "Fun mode gives every page on the site a loud, chunky, sticker-covered makeover. Type “fun” again anytime to turn it off."}
+                                ? "The site will go back to its usual calm self. You can always come back the same way you got here."
+                                : "Fun mode gives every page on the site a loud, chunky, sticker-covered makeover. You can turn it off anytime."}
                         </DialogDescription>
                     </DialogHeader>
                     <DialogFooter className="fun-invite__actions">

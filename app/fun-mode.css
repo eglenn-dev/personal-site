@@ -20,6 +20,13 @@
     --fun-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
+/* Tap target that opens the prompt on touch devices (see fun-mode.tsx).
+   Applies outside fun mode too: rapid taps shouldn't zoom or flash. */
+[data-fun-trigger] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
 :root.fun-mode {
     --fun-shadow-color: var(--fun-ink);
     --fun-shadow-sm: 0.25rem 0.25rem 0 0 var(--fun-shadow-color);
@@ -298,6 +305,14 @@
 :root.fun-mode #tech-stack [data-slot="card"]:nth-child(5n + 5) {
     background: #b9a6ff;
     rotate: -2deg;
+}
+
+/* Claude's orange logo disappears on pink, so its tile goes deep violet. */
+:root.fun-mode #tech-stack [data-slot="card"][data-tech="Claude"] {
+    background: var(--fun-violet);
+}
+:root.fun-mode #tech-stack [data-slot="card"][data-tech="Claude"] h3 {
+    color: #fff;
 }
 
 :root.fun-mode #tech-stack [data-slot="card"]:hover {
@@ -799,6 +814,14 @@
     rotate: 12deg;
     filter: drop-shadow(0.25rem 0.25rem 0 #000);
     animation: fun-spin-in 0.6s var(--fun-ease);
+}
+
+@media (max-width: 640px) {
+    .fun-invite__burst {
+        top: -2.5rem;
+        right: -0.5rem;
+        width: 84px;
+    }
 }
 
 .fun-invite__bug {
