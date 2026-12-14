@@ -34,7 +34,10 @@ export default async function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 mb-16">
                 <div id="main" className="flex flex-col gap-5">
-                    <h1 className="text-5xl sm:text-6xl font-extrabold leading-[1.02] tracking-[-0.03em]">
+                    <h1
+                        data-fun-trigger
+                        className="text-5xl sm:text-6xl font-extrabold leading-[1.02] tracking-[-0.03em]"
+                    >
                         Ethan Glenn
                         <span
                             aria-hidden
@@ -173,6 +176,7 @@ export default async function Home() {
                         {techStack.map((tech) => (
                             <Card
                                 key={tech.name}
+                                data-tech={tech.name}
                                 className="flex flex-col items-center justify-center p-4 w-19 sm:w-20"
                             >
                                 <CardContent className="text-center flex flex-col items-center justify-center p-0">
