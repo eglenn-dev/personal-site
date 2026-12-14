@@ -117,6 +117,7 @@ const DATATHINK_LOGO: ExperienceLogo = {
     invertInDark: true,
 };
 const BYUI_LOGO: ExperienceLogo = { src: "/byui_logo.png" };
+const EMBER_LOGO: ExperienceLogo = { src: "/ember-logo.png" };
 
 export function getExperiences(): Experience[] {
     return [
@@ -139,6 +140,17 @@ export function getExperiences(): Experience[] {
                 "Designed and shipped an in-platform telephony system letting practices call and text patients and partners directly, with HIPAA/PCI-compliant encrypted call recordings, call transferring, a custom call routing algorithm, and analytics for managing patient relationships.",
                 "Developed an internal contractor management tool for time tracking, invoicing, and client tracking, giving leadership clear visibility into contractor performance across the company. (Next.js, Postgres, GCP)",
                 "Used AI coding agents (Claude Code, Codex) daily to accelerate feature delivery while maintaining a high standard of code quality.",
+            ],
+        },
+        {
+            role: "Lead Software Engineer",
+            company: "Ember (contracted through DataThink)",
+            logo: EMBER_LOGO,
+            period: "Aug 2026 - Present",
+            skills: ["TypeScript", "React", "PostgreSQL"],
+            responsibilities: [
+                "Contract engagement through DataThink.",
+                "Full-stack AI chat app with custom tools to help cancer patients and their families through their care journey.",
             ],
         },
         {

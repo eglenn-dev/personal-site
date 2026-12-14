@@ -33,7 +33,7 @@ export function TimelineEntry({ experience, isLast }: TimelineEntryProps) {
                         alt=""
                         width={32}
                         height={32}
-                        className={`size-8 shrink-0 rounded-md ${experience.logo.invertInDark ? "dark:invert" : ""}`}
+                        className={`size-8 shrink-0 rounded-sm ${experience.logo.invertInDark ? "dark:invert" : ""}`}
                     />
                     <div>
                         <h3 className="text-xl font-bold tracking-tight">
@@ -68,7 +68,7 @@ export function TimelineEntry({ experience, isLast }: TimelineEntryProps) {
                                     >
                                         {responsibility}
                                     </li>
-                                )
+                                ),
                             )}
                         </ul>
                     )}
