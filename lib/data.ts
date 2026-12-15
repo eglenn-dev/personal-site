@@ -144,13 +144,13 @@ export function getExperiences(): Experience[] {
         },
         {
             role: "Lead Software Engineer",
-            company: "Ember (contracted through DataThink)",
+            company: "Ember (via DataThink)",
             logo: EMBER_LOGO,
             period: "Aug 2026 - Present",
             skills: ["TypeScript", "React", "PostgreSQL"],
             responsibilities: [
-                "Contract engagement through DataThink.",
                 "Full-stack AI chat app with custom tools to help cancer patients and their families through their care journey.",
+                "Built new platform from the ground up with focuses on privacy and compliance.",
             ],
         },
         {
