@@ -31,15 +31,16 @@ export function CopyUrlButton() {
         <Tooltip open={isCopied}>
             <TooltipTrigger asChild>
                 <Button
-                    variant="outline"
-                    className="h-8 w-8"
+                    variant="ghost"
+                    size="icon"
+                    className="-mr-3 text-muted-foreground"
                     onClick={onClickCopy}
                 >
                     <span className="sr-only">Copy URL</span>
                     {isCopied ? (
-                        <Check className="h-4 w-4" />
+                        <Check className="size-5" />
                     ) : (
-                        <LinkIcon className="h-4 w-4" />
+                        <LinkIcon className="size-5" />
                     )}
                 </Button>
             </TooltipTrigger>

@@ -27,6 +27,7 @@ export function getProjects(): Project[] {
                 "PostgreSQL",
             ],
             link: "https://emberhealth.ai",
+            screenshot: "/projects/ember.jpg",
         },
         {
             name: "KeepHours",
@@ -40,6 +41,7 @@ export function getProjects(): Project[] {
                 "PostgreSQL",
             ],
             link: "https://keephours.com",
+            screenshot: "/projects/keephours.jpg",
         },
         {
             name: "Legrande Health Web App",
@@ -59,6 +61,7 @@ export function getProjects(): Project[] {
                 "React",
             ],
             link: "https://gospel.help",
+            screenshot: "/projects/gospel-help.jpg",
         },
         {
             name: "I-Hack Winner 2025",
@@ -72,6 +75,7 @@ export function getProjects(): Project[] {
                 "Google Gemini",
             ],
             article: "/blog/i-hack-25",
+            screenshot: "/blog/i-hack-25/olin-homepage.png",
         },
         {
             name: "Resumly.pro",
@@ -85,6 +89,7 @@ export function getProjects(): Project[] {
                 "Docker",
             ],
             link: "https://resumly.pro/",
+            screenshot: "/projects/resumly.jpg",
             article: "/blog/resumly",
         },
         {
@@ -107,6 +112,7 @@ export function getProjects(): Project[] {
                 "GitHub API",
             ],
             link: "https://git-rewind.com/",
+            screenshot: "/projects/git-rewind.jpg",
             article: "/blog/git-rewind",
         },
     ];
@@ -125,7 +131,7 @@ export function getExperiences(): Experience[] {
             role: "Full-Stack Engineer",
             company: "DataThink",
             logo: DATATHINK_LOGO,
-            period: "Dec 2025 - Present",
+            start: "2025-12",
             skills: [
                 "React",
                 "TypeScript",
@@ -146,7 +152,7 @@ export function getExperiences(): Experience[] {
             role: "Lead Software Engineer",
             company: "Ember (via DataThink)",
             logo: EMBER_LOGO,
-            period: "Aug 2026 - Present",
+            start: "2026-08",
             skills: ["TypeScript", "React", "PostgreSQL"],
             responsibilities: [
                 "Full-stack AI chat app with custom tools to help cancer patients and their families through their care journey.",
@@ -157,7 +163,8 @@ export function getExperiences(): Experience[] {
             role: "Software Engineer Intern",
             company: "DataThink",
             logo: DATATHINK_LOGO,
-            period: "Aug 2025 - Dec 2025",
+            start: "2025-08",
+            end: "2025-12",
             skills: ["React", "TypeScript", "Python", "FastAPI", "PostgreSQL"],
             responsibilities: [
                 "Triaged incoming bug reports and support tickets, diagnosing issues and resolving or routing them to keep the platform running smoothly.",
@@ -169,7 +176,8 @@ export function getExperiences(): Experience[] {
             role: "Team Lead & Web Developer",
             company: "David O. McKay Library - BYU-Idaho",
             logo: BYUI_LOGO,
-            period: "Jul 2024 - Aug 2025",
+            start: "2024-07",
+            end: "2025-08",
             skills: [
                 "Team Leadership",
                 "Project Management",
@@ -187,7 +195,8 @@ export function getExperiences(): Experience[] {
             role: "Applied Calculus Teaching Assistant",
             company: "Department of Mathematics - BYU-Idaho",
             logo: BYUI_LOGO,
-            period: "Apr 2024 - Apr 2025",
+            start: "2024-04",
+            end: "2025-04",
             skills: ["R", "RStudio", "Data Analysis", "Calculus", "Teaching"],
             responsibilities: [
                 "Met with 6-10 students weekly to troubleshoot R code and help them implement calculus one concepts to data analysis projects.",
@@ -198,7 +207,8 @@ export function getExperiences(): Experience[] {
             role: "Lab Technician & Front-End Developer",
             company: "David O. McKay Library - BYU-Idaho",
             logo: BYUI_LOGO,
-            period: "Jun 2023 - Jul 2024",
+            start: "2023-06",
+            end: "2024-07",
             skills: [
                 "Front-End Development",
                 "3D Printing",

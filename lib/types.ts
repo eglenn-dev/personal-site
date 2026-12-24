@@ -22,6 +22,7 @@ export interface Project {
     name: string;
     description: string;
     technologies: Technology[];
+    screenshot?: string;
     link?: string;
     article?: string;
 }
@@ -35,12 +36,15 @@ export interface Experience {
     role: string;
     company: string;
     logo: ExperienceLogo;
-    period: string;
+    /** YYYY-MM */
+    start: string;
+    /** YYYY-MM, left out for current roles */
+    end?: string;
     skills: string[];
     responsibilities?: string[];
 }
 
 export interface TechStack {
     name: string;
-    icon: React.ComponentType;
+    icon: React.ComponentType<{ width?: number; height?: number }>;
 }
