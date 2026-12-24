@@ -8,3 +8,13 @@ export function cn(...inputs: ClassValue[]) {
 export function headingId(text: string): string {
   return text.toLowerCase().replace(/\s+/g, "-").replace(/[()]/g, "")
 }
+
+export function formatDate(date: string, options?: Intl.DateTimeFormatOptions) {
+  return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+    ...options,
+  })
+}

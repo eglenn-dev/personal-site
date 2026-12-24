@@ -12,23 +12,26 @@ function HeadingLinks({
     activeId?: string;
 }) {
     return (
-        <ul className="flex flex-col border-l text-sm">
-            {headings.map((heading) => (
-                <li key={heading.id}>
-                    <a
-                        href={`#${heading.id}`}
-                        className={cn(
-                            "-ml-px block border-l py-1 pl-3 leading-snug transition-colors",
-                            heading.level === 3 && "pl-6",
-                            heading.id === activeId
-                                ? "border-brand text-primary font-medium"
-                                : "border-transparent text-muted-foreground hover:text-foreground",
-                        )}
-                    >
-                        {heading.text}
-                    </a>
-                </li>
-            ))}
+        <ul className="text-[15px] leading-snug">
+            {headings.map((heading) => {
+                const active = heading.id === activeId;
+                return (
+                    <li key={heading.id}>
+                        <a
+                            href={`#${heading.id}`}
+                            className={cn(
+                                "relative block py-1.5 pl-5 text-muted-foreground transition-colors hover:text-foreground",
+                                "before:absolute before:top-[0.8em] before:left-0 before:size-2 before:scale-0 before:rounded-full before:bg-brand before:transition-transform before:duration-300",
+                                heading.level === 3 && "pl-9",
+                                active &&
+                                    "font-medium text-foreground before:scale-100",
+                            )}
+                        >
+                            {heading.text}
+                        </a>
+                    </li>
+                );
+            })}
         </ul>
     );
 }
@@ -57,7 +60,7 @@ export function TableOfContents({ headings }: { headings: PostHeading[] }) {
 
     return (
         <nav aria-label="Table of contents" className="sticky top-24">
-            <p className="mb-3 text-sm font-medium text-muted-foreground">
+            <p className="mb-2 pl-5 text-[15px] font-semibold">
                 On this page
             </p>
             <div className="max-h-[calc(100vh-10rem)] overflow-y-auto">
@@ -73,12 +76,12 @@ export function MobileTableOfContents({
     headings: PostHeading[];
 }) {
     return (
-        <details className="group mb-6 rounded-xl border bg-card px-4 py-3">
-            <summary className="flex cursor-pointer list-none items-center gap-1 text-sm font-medium select-none [&::-webkit-details-marker]:hidden">
+        <details className="group mt-4 border-y py-3 xl:hidden">
+            <summary className="flex cursor-pointer list-none items-center gap-1 py-1 text-[15px] font-semibold select-none [&::-webkit-details-marker]:hidden">
                 <ChevronRight className="size-4 transition-transform group-open:rotate-90" />
                 On this page
             </summary>
-            <div className="mt-3">
+            <div className="mt-1">
                 <HeadingLinks headings={headings} />
             </div>
         </details>

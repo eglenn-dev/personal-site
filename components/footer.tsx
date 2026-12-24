@@ -1,47 +1,26 @@
 "use client";
 
-import { GithubIcon, LinkedInIcon, XIcon } from "@/lib/icons";
-
-const socialLinks = [
-    {
-        name: "GitHub",
-        href: "https://github.com/eglenn-dev",
-        Icon: GithubIcon,
-    },
-    {
-        name: "LinkedIn",
-        href: "https://linkedin.com/in/eglenn-dev",
-        Icon: LinkedInIcon,
-    },
-    {
-        name: "X",
-        href: "https://x.com/eglenn_dev",
-        Icon: XIcon,
-    },
-];
+import { SOCIALS } from "@/lib/socials";
 
 function FooterContent({ year }: { year: string }) {
     return (
-        <footer className="border-t">
-            <div className="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
-                <div className="flex justify-between items-center">
-                    <p className="text-sm text-muted-foreground">
-                        &copy; {year} Ethan Glenn
-                    </p>
-                    <div className="flex gap-1 items-center justify-center">
-                        {socialLinks.map(({ name, href, Icon }) => (
+        <footer>
+            <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-2 px-4 py-6 text-[15px] text-muted-foreground sm:px-8">
+                <p>&copy; {year} Ethan Glenn</p>
+                <ul className="-mx-2 flex">
+                    {SOCIALS.map(({ name, href }) => (
+                        <li key={name}>
                             <a
-                                key={name}
                                 href={href}
                                 target="_blank"
-                                className="text-muted-foreground hover:text-primary hover:bg-muted transition-colors duration-150 rounded-md p-2"
+                                rel="noreferrer"
+                                className="block px-2 py-2.5 transition-colors hover:text-foreground"
                             >
-                                <span className="sr-only">{name}</span>
-                                <Icon />
+                                {name}
                             </a>
-                        ))}
-                    </div>
-                </div>
+                        </li>
+                    ))}
+                </ul>
             </div>
         </footer>
     );

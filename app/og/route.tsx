@@ -16,7 +16,7 @@ export async function GET(request: NextRequest) {
                 flexDirection: "column",
                 justifyContent: "center",
                 padding: "60px 80px",
-                backgroundColor: "#0a0a0a",
+                backgroundColor: "#fc701f",
             }}
         >
             <div
@@ -28,10 +28,10 @@ export async function GET(request: NextRequest) {
             >
                 <div
                     style={{
-                        fontSize: 72,
+                        fontSize: 88,
                         fontWeight: 700,
-                        color: "#ece6d8",
-                        lineHeight: 1.1,
+                        color: "#111111",
+                        lineHeight: 1.05,
                         letterSpacing: "-0.02em",
                     }}
                 >
@@ -40,7 +40,7 @@ export async function GET(request: NextRequest) {
                 <div
                     style={{
                         fontSize: 32,
-                        color: "#a49e91",
+                        color: "#111111",
                         lineHeight: 1.4,
                         maxWidth: "80%",
                     }}
@@ -57,9 +57,9 @@ export async function GET(request: NextRequest) {
                 {/* E and dot brand mark, same shapes as app/icon.svg */}
                 <path
                     d="M326.49 406L88.31 406L88.31 106L325.13 106L325.13 164.63L161.95 164.63L161.95 228.27L303.31 228.27L303.31 281.45L161.95 281.45L161.95 346.91L326.49 346.91Z"
-                    fill="#ece6d8"
+                    fill="#111111"
                 />
-                <circle cx="387.69" cy="370" r="36" fill="#fc701f" />
+                <circle cx="387.69" cy="370" r="36" fill="#ffffff" />
             </svg>
             <div
                 style={{
@@ -76,7 +76,7 @@ export async function GET(request: NextRequest) {
                         width: "40px",
                         height: "40px",
                         borderRadius: "50%",
-                        backgroundColor: "#262626",
+                        backgroundColor: "#111111",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
@@ -97,7 +97,7 @@ export async function GET(request: NextRequest) {
                 <div
                     style={{
                         fontSize: 24,
-                        color: "#a49e91",
+                        color: "#111111",
                     }}
                 >
                     {CLEAN_SITE_URL}
