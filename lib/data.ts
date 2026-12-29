@@ -133,6 +133,7 @@ export function getExperiences(): Experience[] {
                 "FastAPI",
                 "PostgreSQL",
                 "Next.js",
+                "TanStack Start",
                 "GCP",
             ],
             responsibilities: [
