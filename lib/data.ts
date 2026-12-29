@@ -149,8 +149,10 @@ export function getExperiences(): Experience[] {
             period: "Aug 2026 - Present",
             skills: ["TypeScript", "React", "PostgreSQL"],
             responsibilities: [
-                "Full-stack AI chat app with custom tools to help cancer patients and their families through their care journey.",
-                "Built new platform from the ground up with focuses on privacy and compliance.",
+                "Set the technical direction and architecture for Ember, an AI conversation companion for people facing serious illness, and own its delivery.",
+                "Leading the move from a third-party chatbot vendor to Ember's own companion platform, covering the chat experience, onboarding and the admin tools.",
+                "Designed the knowledge base pipeline that turns clinical source documents into searchable context for the AI companions, with background processing that resumes after failures.",
+                "Own sign-up, conversion tracking and ad attribution across the marketing site and the app.",
             ],
         },
         {
