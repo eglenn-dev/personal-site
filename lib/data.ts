@@ -138,7 +138,7 @@ export function getExperiences(): Experience[] {
             responsibilities: [
                 "Lead engineer on a high-volume order management platform processing 11,000 orders across 115 medical practices, covering custom per-practice storefronts, order and shipment fulfillment, and the FastAPI and Postgres services behind them.",
                 "Designed and built an in-platform calling and texting system from scratch: a custom call routing algorithm, call transfers, HIPAA/PCI-compliant encrypted recordings, and analytics that practices use to manage patient relationships.",
-                "Primary engineer on KeepHours, DataThink's contractor platform for time tracking, invoicing, and client reporting (Next.js, Postgres, GCP), giving leadership clear visibility into contractor performance.",
+                "Primary engineer on KeepHours, DataThink's contractor platform for time tracking, invoicing, and client reporting (TanStack Start, Postgres, GCP), giving leadership clear visibility into contractor performance.",
                 "Turn loose requests from clients and leadership into scoped specs, then build, test, and deploy them, shipping to production several times a week with AI coding agents in a reviewed, tested workflow.",
             ],
         },
