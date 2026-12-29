@@ -133,13 +133,14 @@ export function getExperiences(): Experience[] {
                 "FastAPI",
                 "PostgreSQL",
                 "Next.js",
+                "TanStack Start",
                 "GCP",
             ],
             responsibilities: [
-                "Built and maintained a high-volume order management platform for a network of medical practices, including custom ecommerce and shipment fulfillment workflows for each practice. (React, Python, FastAPI, Postgres)",
-                "Designed and shipped an in-platform telephony system letting practices call and text patients and partners directly, with HIPAA/PCI-compliant encrypted call recordings, call transferring, a custom call routing algorithm, and analytics for managing patient relationships.",
-                "Developed an internal contractor management tool for time tracking, invoicing, and client tracking, giving leadership clear visibility into contractor performance across the company. (Next.js, Postgres, GCP)",
-                "Used AI coding agents (Claude Code, Codex) daily to accelerate feature delivery while maintaining a high standard of code quality.",
+                "Lead engineer on a high-volume order management platform processing 11,000 orders across 115 medical practices, covering custom per-practice storefronts, order and shipment fulfillment, and the FastAPI and Postgres services behind them.",
+                "Designed and built an in-platform calling and texting system from scratch: a custom call routing algorithm, call transfers, HIPAA/PCI-compliant encrypted recordings, and analytics that practices use to manage patient relationships.",
+                "Primary engineer on KeepHours, DataThink's contractor platform for time tracking, invoicing, and client reporting (TanStack Start, Postgres, GCP), giving leadership clear visibility into contractor performance.",
+                "Turn loose requests from clients and leadership into scoped specs, then build, test, and deploy them, shipping to production several times a week with AI coding agents in a reviewed, tested workflow.",
             ],
         },
         {
