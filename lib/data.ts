@@ -126,8 +126,6 @@ export function getExperiences(): Experience[] {
             company: "DataThink",
             logo: DATATHINK_LOGO,
             period: "Dec 2025 - Present",
-            summary:
-                "Own features end to end, from scoping with stakeholders to shipping and supporting them in production, across web apps, APIs, data, and cloud infrastructure.",
             skills: [
                 "React",
                 "TypeScript",

@@ -45,12 +45,6 @@ export function TimelineEntry({ experience, isLast }: TimelineEntryProps) {
                     </div>
                 </div>
 
-                {experience.summary && (
-                    <p className="mt-3 text-sm italic text-muted-foreground leading-relaxed">
-                        {experience.summary}
-                    </p>
-                )}
-
                 <div className="flex flex-wrap gap-1.5 mt-3">
                     {experience.skills.map((skill) => (
                         <Badge

@@ -36,7 +36,6 @@ export interface Experience {
     company: string;
     logo: ExperienceLogo;
     period: string;
-    summary?: string;
     skills: string[];
     responsibilities?: string[];
 }
