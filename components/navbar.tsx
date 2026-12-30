@@ -112,7 +112,7 @@ export function MobileTabBar() {
         <nav
             data-site-tabs
             aria-label="Main"
-            className="glass fixed inset-x-3 bottom-3 z-40 mx-auto h-15 max-w-md rounded-full p-1 sm:hidden"
+            className="glass fixed inset-x-3 bottom-6 z-40 mx-auto h-15 max-w-md rounded-full p-1 sm:hidden"
         >
             <ul className="relative grid h-full grid-cols-5">
                 <li

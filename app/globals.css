@@ -73,7 +73,7 @@
    height plus the gap below it (components/navbar.tsx). Zero once the links
    move back into the top bar, so bottom offsets can always include it. */
 :root {
-    --tab-bar-space: 4.5rem;
+    --tab-bar-space: 5.25rem;
 }
 
 @media (width >= 40rem) {
