@@ -10,7 +10,7 @@ import {
 import "./globals.css";
 import "./fun-mode.css";
 import { ThemeProvider } from "@/components/theme-provider";
-import Navbar from "@/components/navbar";
+import Navbar, { MobileTabBar } from "@/components/navbar";
 import { Footer, FooterSkeleton } from "@/components/footer";
 import { CommandPaletteProvider } from "@/components/command-palette-provider";
 import { FunMode, funModeInitScript } from "@/components/fun-mode";
@@ -143,8 +143,9 @@ export default function RootLayout({
                             enableSystem
                             disableTransitionOnChange
                         >
-                            <div className="flex flex-col min-h-screen">
+                            <div className="flex flex-col min-h-screen pb-(--tab-bar-height)">
                                 <Navbar />
+                                <MobileTabBar />
                                 <FunMode />
                                 <CommandPaletteProvider />
                                 <main className="grow">{children}</main>
@@ -160,7 +161,16 @@ export default function RootLayout({
                             </>
                         )}
                         <SpeedInsights />
-                        <Toaster richColors position="bottom-left" />
+                        <Toaster
+                            richColors
+                            position="bottom-left"
+                            offset={{
+                                bottom: "calc(var(--tab-bar-height) + 24px)",
+                            }}
+                            mobileOffset={{
+                                bottom: "calc(var(--tab-bar-height) + 16px)",
+                            }}
+                        />
                     </TooltipProvider>
                 </NuqsAdapter>
             </body>

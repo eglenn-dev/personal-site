@@ -144,13 +144,13 @@
 
 /* ---------- Navbar ---------- */
 
-:root.fun-mode nav[data-site-nav] {
+:root.fun-mode header[data-site-nav] {
     background: var(--fun-deep);
     border-bottom: 3px solid var(--fun-ink);
     color: #fff;
 }
 
-:root.fun-mode nav[data-site-nav] a {
+:root.fun-mode header[data-site-nav] nav a {
     border: 2px solid transparent;
     border-radius: 999px;
     color: #e6dcff;
@@ -163,29 +163,53 @@
         background-color 0.15s;
 }
 
-:root.fun-mode nav[data-site-nav] a:hover {
+:root.fun-mode header[data-site-nav] nav a:hover {
     background: rgb(255 255 255 / 0.12);
     color: #fff;
     transform: translateY(-1px);
 }
 
-:root.fun-mode nav[data-site-nav] a.bg-muted {
+:root.fun-mode header[data-site-nav] nav a.bg-muted {
     background: var(--fun-lime);
     border-color: var(--fun-ink);
     color: #000;
     box-shadow: 0.2rem 0.2rem 0 0 var(--fun-ink);
 }
 
-:root.fun-mode nav[data-site-nav] [data-slot="button"][data-variant="ghost"] {
+:root.fun-mode header[data-site-nav] [data-slot="button"][data-variant="ghost"] {
     color: #fff;
 }
 
-:root.fun-mode nav[data-site-nav] [data-slot="button"][data-variant="ghost"]:hover {
+:root.fun-mode header[data-site-nav] [data-slot="button"][data-variant="ghost"]:hover {
     background: rgb(255 255 255 / 0.12);
 }
 
-:root.fun-mode nav[data-site-nav] [data-slot="button"][data-variant="outline"] {
+:root.fun-mode header[data-site-nav] [data-slot="button"][data-variant="outline"] {
     box-shadow: 0.2rem 0.2rem 0 0 var(--fun-blurple);
+}
+
+:root.fun-mode [data-site-logo] {
+    color: #fff;
+}
+
+:root.fun-mode nav[data-site-tabs] {
+    background: var(--fun-deep);
+    border-top: 3px solid var(--fun-ink);
+}
+
+:root.fun-mode nav[data-site-tabs] a {
+    color: #e6dcff;
+    font-weight: 700;
+}
+
+:root.fun-mode nav[data-site-tabs] a[aria-current="page"] {
+    color: #fff;
+}
+
+:root.fun-mode nav[data-site-tabs] a[aria-current="page"] [data-tab-icon] {
+    background: var(--fun-lime);
+    color: #000;
+    box-shadow: 0 0 0 2px var(--fun-ink);
 }
 
 /* ---------- Buttons ---------- */
@@ -760,14 +784,9 @@
 @media (max-width: 640px) {
     .fun-exit {
         right: 0.75rem;
-        bottom: 0.75rem;
+        bottom: calc(var(--tab-bar-height) + 0.75rem);
         padding: 0.35rem 0.65rem;
         font-size: 0.65rem;
-    }
-
-    :root.fun-mode nav[data-site-nav] a {
-        font-size: 11px;
-        letter-spacing: 0.01em;
     }
 }
 

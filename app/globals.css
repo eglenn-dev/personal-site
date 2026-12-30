@@ -69,8 +69,21 @@
     }
 }
 
+/* Height of the phone tab bar (components/navbar.tsx). Zero once the links
+   move back into the top bar, so bottom offsets can always include it. */
+:root {
+    --tab-bar-height: 3.75rem;
+}
+
+@media (width >= 40rem) {
+    :root {
+        --tab-bar-height: 0px;
+    }
+}
+
 html {
     scroll-behavior: smooth;
+    scroll-padding-bottom: var(--tab-bar-height);
     scrollbar-gutter: stable;
 }
 
