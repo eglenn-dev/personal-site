@@ -143,7 +143,7 @@ export default function RootLayout({
                             enableSystem
                             disableTransitionOnChange
                         >
-                            <div className="flex flex-col min-h-screen pb-(--tab-bar-height)">
+                            <div className="flex flex-col min-h-screen pb-(--tab-bar-space)">
                                 <Navbar />
                                 <MobileTabBar />
                                 <FunMode />
@@ -165,10 +165,10 @@ export default function RootLayout({
                             richColors
                             position="bottom-left"
                             offset={{
-                                bottom: "calc(var(--tab-bar-height) + 24px)",
+                                bottom: "calc(var(--tab-bar-space) + 24px)",
                             }}
                             mobileOffset={{
-                                bottom: "calc(var(--tab-bar-height) + 16px)",
+                                bottom: "calc(var(--tab-bar-space) + 16px)",
                             }}
                         />
                     </TooltipProvider>

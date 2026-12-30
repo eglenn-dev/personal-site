@@ -194,7 +194,18 @@
 
 :root.fun-mode nav[data-site-tabs] {
     background: var(--fun-deep);
-    border-top: 3px solid var(--fun-ink);
+    backdrop-filter: none;
+    box-shadow:
+        0 0 0 3px var(--fun-ink),
+        0.25rem 0.35rem 0 3px var(--fun-blurple);
+}
+
+:root.fun-mode nav[data-site-tabs]::before {
+    content: none;
+}
+
+:root.fun-mode [data-tab-pill] {
+    background: var(--fun-lime);
 }
 
 :root.fun-mode nav[data-site-tabs] a {
@@ -202,14 +213,9 @@
     font-weight: 700;
 }
 
-:root.fun-mode nav[data-site-tabs] a[aria-current="page"] {
-    color: #fff;
-}
-
-:root.fun-mode nav[data-site-tabs] a[aria-current="page"] [data-tab-icon] {
-    background: var(--fun-lime);
+:root.fun-mode nav[data-site-tabs] a[aria-current="page"],
+:root.fun-mode nav[data-site-tabs] a[aria-current="page"] svg {
     color: #000;
-    box-shadow: 0 0 0 2px var(--fun-ink);
 }
 
 /* ---------- Buttons ---------- */
@@ -784,7 +790,7 @@
 @media (max-width: 640px) {
     .fun-exit {
         right: 0.75rem;
-        bottom: calc(var(--tab-bar-height) + 0.75rem);
+        bottom: calc(var(--tab-bar-space) + 0.75rem);
         padding: 0.35rem 0.65rem;
         font-size: 0.65rem;
     }

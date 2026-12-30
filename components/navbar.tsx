@@ -98,47 +98,56 @@ export default function Navbar() {
 }
 
 /**
- * Phone navigation: a tab bar docked to the bottom edge, within thumb reach.
+ * Phone navigation: a floating glass tab bar in the style of an iOS app.
  * Anything else pinned to the bottom of the screen should offset itself by
- * --tab-bar-height (see globals.css), which is 0 from the sm breakpoint up.
+ * --tab-bar-space (see globals.css), which is 0 from the sm breakpoint up.
  */
 export function MobileTabBar() {
     const pathname = usePathname();
+    const activeIndex = navItems.findIndex((item) =>
+        isActive(pathname, item.href),
+    );
 
     return (
         <nav
             data-site-tabs
             aria-label="Main"
-            className="fixed inset-x-0 bottom-0 z-40 h-(--tab-bar-height) border-t bg-background/90 backdrop-blur-md supports-backdrop-filter:bg-background/80 sm:hidden"
+            className="glass fixed inset-x-3 bottom-3 z-40 mx-auto h-15 max-w-md rounded-full p-1 sm:hidden"
         >
-            <ul className="grid h-full grid-cols-5">
-                {navItems.map((item) => {
-                    const active = isActive(pathname, item.href);
+            <ul className="relative grid h-full grid-cols-5">
+                <li
+                    data-tab-pill
+                    aria-hidden
+                    className={cn(
+                        "absolute inset-y-0 left-0 w-1/5 rounded-full bg-foreground/8 transition-[translate,opacity] duration-500 ease-[cubic-bezier(0.3,1.25,0.5,1)] motion-reduce:transition-none dark:bg-foreground/14",
+                        activeIndex === -1 && "opacity-0",
+                    )}
+                    style={{ translate: `${Math.max(activeIndex, 0) * 100}%` }}
+                />
+                {navItems.map((item, index) => {
+                    const active = index === activeIndex;
                     return (
-                        <li key={item.href}>
+                        <li key={item.href} className="relative">
                             <Link
                                 href={item.href}
                                 aria-current={active ? "page" : undefined}
-                                className={cn(
-                                    "group flex h-full touch-manipulation flex-col items-center justify-center gap-0.5 text-[11px] font-semibold outline-none transition-colors duration-150",
-                                    active
-                                        ? "text-primary"
-                                        : "text-muted-foreground active:text-primary",
-                                )}
+                                // Like iOS, tapping the current tab scrolls
+                                // its page back to the top.
+                                onNavigate={(event) => {
+                                    if (pathname !== item.href) return;
+                                    event.preventDefault();
+                                    window.scrollTo({ top: 0 });
+                                }}
+                                className="flex h-full touch-manipulation flex-col items-center justify-center gap-0.5 rounded-full text-[10px] font-semibold text-foreground outline-none transition-transform duration-300 ease-[cubic-bezier(0.3,1.6,0.5,1)] select-none [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] focus-visible:ring-2 focus-visible:ring-ring active:scale-90 active:duration-100 motion-reduce:transition-none"
                             >
-                                <span
-                                    data-tab-icon
+                                <item.icon
                                     className={cn(
-                                        "flex h-7 w-12 items-center justify-center rounded-full transition-colors duration-150 group-focus-visible:ring-2 group-focus-visible:ring-ring",
-                                        active && "bg-muted",
+                                        "size-[22px] transition-colors duration-300",
+                                        active && "text-brand",
                                     )}
-                                >
-                                    <item.icon
-                                        className="size-5"
-                                        strokeWidth={active ? 2.25 : 1.75}
-                                        aria-hidden
-                                    />
-                                </span>
+                                    strokeWidth={active ? 2.25 : 1.75}
+                                    aria-hidden
+                                />
                                 {item.label}
                             </Link>
                         </li>
