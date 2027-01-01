@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import {
+    Archivo,
     Bowlby_One,
-    Bricolage_Grotesque,
     IBM_Plex_Mono,
-    Inter,
     JetBrains_Mono,
     Rubik,
 } from "next/font/google";
@@ -29,14 +28,15 @@ import {
     TWITTER_HANDLE,
 } from "@/lib/site-config";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const bricolage = Bricolage_Grotesque({
+const archivo = Archivo({
     subsets: ["latin"],
-    variable: "--font-bricolage",
+    axes: ["wdth"],
+    variable: "--font-archivo",
 });
 const jetbrainsMono = JetBrains_Mono({
     subsets: ["latin"],
     variable: "--font-jetbrains-mono",
+    preload: false,
 });
 
 // Fun mode fonts (see components/fun-mode.tsx). Not preloaded: browsers only
@@ -133,7 +133,7 @@ export default function RootLayout({
                 />
             </head>
             <body
-                className={`${inter.variable} ${bricolage.variable} ${jetbrainsMono.variable} ${funSans.variable} ${funDisplay.variable} ${funMono.variable} font-sans`}
+                className={`${archivo.variable} ${jetbrainsMono.variable} ${funSans.variable} ${funDisplay.variable} ${funMono.variable} font-sans`}
             >
                 <NuqsAdapter>
                     <TooltipProvider delayDuration={400}>
@@ -143,7 +143,7 @@ export default function RootLayout({
                             enableSystem
                             disableTransitionOnChange
                         >
-                            <div className="flex flex-col min-h-screen">
+                            <div className="flex flex-col min-h-dvh">
                                 <Navbar />
                                 <FunMode />
                                 <CommandPaletteProvider />

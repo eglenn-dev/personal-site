@@ -1,203 +1,262 @@
-import {
-    GithubIcon,
-    LinkedInIcon,
-    ReactIcon,
-    TypeScriptIcon,
-    TanstackIcon,
-    PostgresIcon,
-    XIcon,
-} from "@/lib/icons";
+import { Suspense } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ContactBand } from "@/components/contact-band";
+import { HomeStats, HomeStatsSkeleton } from "@/components/home-stats";
 import { Button } from "@/components/ui/button";
 import { getTechStack } from "@/lib/data";
-import { getLatestPost } from "@/posts/blog-list";
-import { Card, CardContent } from "@/components/ui/card";
-import { ArrowRight, ArrowUpRight, ChevronRight } from "lucide-react";
-import { Suspense } from "react";
-import { HomeStats, HomeStatsSkeleton } from "@/components/home-stats";
-import Link from "next/link";
-import Image from "next/image";
+import { SOCIALS } from "@/lib/socials";
+import { formatDate } from "@/lib/utils";
+import { getPublicPosts } from "@/posts/blog-list";
 
-function SectionHeading({ children }: { children: React.ReactNode }) {
+export default function Home() {
     return (
-        <h2 className="mb-6 flex items-center gap-3 text-xl font-bold tracking-tight">
-            {children}
-            <span aria-hidden className="h-px grow bg-border" />
-        </h2>
+        <>
+            <Hero />
+            <FeaturedProject />
+            <div className="mx-auto grid max-w-7xl gap-x-16 gap-y-20 px-4 py-20 sm:px-8 sm:py-28 lg:grid-cols-2">
+                <LatestPosts />
+                <TechStack />
+            </div>
+            <ContactBand />
+        </>
     );
 }
 
-export default async function Home() {
-    const techStack = getTechStack();
-    const latestPost = getLatestPost();
-
+function Hero() {
     return (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 mb-16">
-                <div id="main" className="flex flex-col gap-5">
-                    <h1
-                        data-fun-trigger
-                        className="text-5xl sm:text-6xl font-extrabold leading-[1.02] tracking-[-0.03em]"
+        <section className="mx-auto max-w-7xl px-4 pt-10 pb-16 sm:px-8 sm:pt-12 sm:pb-20">
+            <Name />
+            <div className="mt-8 mb-14 flex flex-wrap items-end justify-between gap-x-12 gap-y-8 lg:mb-16">
+                <p className="max-w-2xl text-xl leading-snug text-pretty sm:text-[1.75rem]">
+                    Full-Stack Engineer at{" "}
+                    <a
+                        href="https://datathink.dev"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="font-semibold whitespace-nowrap underline decoration-brand decoration-2 underline-offset-[0.2em] transition-[text-decoration-thickness] hover:decoration-4"
                     >
-                        Ethan Glenn
-                        <span
-                            aria-hidden
-                            className="ml-[0.06em] inline-block size-[0.16em] rounded-full bg-brand"
+                        <Image
+                            src="/datathink_logo.svg"
+                            alt=""
+                            width={24}
+                            height={24}
+                            className="mr-1.5 inline size-[0.85em] align-[-0.06em] dark:invert"
                         />
-                    </h1>
-                    <p className="text-lg text-muted-foreground flex flex-row items-center gap-1.5">
-                        Full-Stack Engineer at{" "}
-                        <a
-                            href="https://datathink.dev"
-                            target="_blank"
-                            className="inline-flex items-center gap-1.5 font-medium text-foreground underline-offset-4 hover:underline"
-                        >
-                            <Image
-                                src="/datathink_logo.svg"
-                                alt="DataThink Logo"
-                                width={16}
-                                height={16}
-                                className="size-4 dark:invert"
-                            />
-                            DataThink
-                        </a>
-                    </p>
-                    <div className="flex flex-row gap-3 mt-1">
+                        DataThink
+                    </a>
+                    , specializing in TypeScript, React, and Python.
+                </p>
+                <div className="flex flex-wrap items-center gap-3">
+                    <Button asChild className="group">
                         <Link href="/projects">
-                            <Button className="group">
-                                <span>My Projects</span>
-                                <ArrowRight
-                                    className="ml-1 transition-transform group-hover:translate-x-1"
-                                    size={16}
-                                />
-                            </Button>
+                            My projects
+                            <ArrowRight className="transition-transform group-hover:translate-x-1" />
                         </Link>
-                        <Link href={`/blog/${latestPost.slug}`}>
-                            <Button variant="outline" className="group">
-                                <span>Latest Article</span>
-                                <ArrowRight
-                                    className="ml-1 transition-transform group-hover:translate-x-1"
-                                    size={16}
-                                />
-                            </Button>
-                        </Link>
-                    </div>
-                    <div className="flex flex-row gap-4 mb-4 text-muted-foreground [&>a]:transition-colors [&>a:hover]:text-primary">
-                        <a
-                            href="https://github.com/eglenn-dev"
-                            target="_blank"
-                            rel="noreferrer"
-                            aria-label="GitHub Profile"
-                        >
-                            <GithubIcon height={30} width={30} />
-                        </a>
-                        <a
-                            href="https://www.linkedin.com/in/eglenn-dev/"
-                            target="_blank"
-                            rel="noreferrer"
-                            aria-label="LinkedIn Profile"
-                        >
-                            <LinkedInIcon height={30} width={30} />
-                        </a>
-                        <a
-                            href="https://x.com/eglenn_dev"
-                            target="_blank"
-                            rel="noreferrer"
-                            aria-label="X Profile"
-                            className="mt-0.5"
-                        >
-                            <XIcon height={30} width={30} />
-                        </a>
-                    </div>
+                    </Button>
+                    <ul className="flex text-muted-foreground">
+                        {SOCIALS.map(({ name, href, Icon }) => (
+                            <li key={name}>
+                                <a
+                                    href={href}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    aria-label={name}
+                                    className="grid size-11 place-items-center transition-colors hover:text-foreground"
+                                >
+                                    <Icon width={24} height={24} />
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
                 </div>
-                <div id="featured-project">
-                    <SectionHeading>Featured</SectionHeading>
-                    <div className="relative overflow-hidden rounded-2xl border border-[#53a640]/40 bg-linear-to-br from-[#53a640]/40 via-[#53a640]/15 to-[#1e293b]/25 p-5 shadow-sm dark:border-[#53a640]/25 dark:from-[#53a640]/40 dark:via-[#1e293b]/70 dark:to-[#1e293b]">
-                        <div className="flex flex-row items-center justify-between mb-2">
-                            <h3>
-                                <Image
-                                    src="/keephours-email-logo.png"
-                                    alt="KeepHours"
-                                    width={126}
-                                    height={24}
-                                    className="h-6 w-auto dark:brightness-0 dark:invert"
-                                />
-                            </h3>
-                            <div className="flex flex-row gap-2">
-                                <TypeScriptIcon width={20} height={20} />
-                                <ReactIcon width={20} height={20} />
-                                <TanstackIcon width={20} height={20} />
-                                <PostgresIcon width={20} height={20} />
-                            </div>
-                        </div>
-                        <p className="text-base leading-relaxed text-zinc-800 dark:text-foreground mt-3 mb-4">
-                            Time tracking, invoicing, and expenses for
-                            contractors, built at DataThink. It&apos;s a PWA and
-                            has an MCP server, so AI agents can log time
-                            directly. We recently moved it from Next.js to
-                            TanStack Start.
-                        </p>
-                        <div className="flex flex-row flex-wrap gap-2">
+            </div>
+            <Suspense fallback={<HomeStatsSkeleton />}>
+                <HomeStats />
+            </Suspense>
+        </section>
+    );
+}
+
+/** Sized in container units so the name always spans the column exactly. */
+function Name() {
+    return (
+        <div className="@container">
+            <h1
+                data-fun-trigger
+                aria-label="Ethan Glenn"
+                className="hero-name font-extrabold tracking-[-0.045em]"
+            >
+                {["Ethan", "Glenn"].map((word, index) => (
+                    <span
+                        key={word}
+                        className="mr-[0.2em] inline-block [clip-path:inset(0_-0.1em)] last-of-type:mr-0"
+                    >
+                        <span
+                            className="word-rise inline-block"
+                            style={{ animationDelay: `${index * 90}ms` }}
+                        >
+                            {word}
+                        </span>
+                    </span>
+                ))}
+                <i
+                    aria-hidden
+                    className="dot-drop ml-[0.07em] inline-block size-[0.17em] rounded-full bg-brand"
+                />
+            </h1>
+        </div>
+    );
+}
+
+const migrationResults = [
+    {
+        metric: "Cold starts (approximate)",
+        bars: [
+            { label: "Next.js", seconds: 1.5 },
+            { label: "TanStack Start", seconds: 0.6 },
+        ],
+    },
+    {
+        metric: "Deploy builds",
+        bars: [
+            { label: "Next.js", seconds: 239 },
+            { label: "TanStack Start", seconds: 161 },
+            { label: "TanStack Start and pnpm", seconds: 95 },
+        ],
+    },
+];
+
+function FeaturedProject() {
+    return (
+        <section id="featured-project" className="bg-[#1b2636] text-white">
+            <div className="mx-auto grid max-w-7xl gap-x-16 gap-y-14 px-4 py-20 sm:px-8 sm:py-28 lg:grid-cols-2">
+                <div>
+                    <h2>
+                        <Image
+                            src="/keephours-email-logo.png"
+                            alt="KeepHours"
+                            width={503}
+                            height={96}
+                            className="h-12 w-auto brightness-0 invert"
+                        />
+                    </h2>
+                    <p className="mt-8 max-w-lg text-lg leading-relaxed text-white/85">
+                        Time tracking, invoicing, and expenses for contractors,
+                        built at DataThink. It&apos;s a PWA and has an MCP
+                        server, so AI agents can log time directly. We recently
+                        moved it from Next.js to TanStack Start.
+                    </p>
+                    <div className="mt-8 flex flex-wrap gap-3">
+                        <Button
+                            asChild
+                            className="bg-[#6cc257] text-[#0d1520] hover:bg-white"
+                        >
                             <a
                                 href="https://keephours.com"
                                 target="_blank"
                                 rel="noreferrer"
                             >
-                                <Button
-                                    variant="outline"
-                                    className="group bg-background/70 dark:bg-background/40"
-                                >
-                                    <span>Visit KeepHours</span>
-                                    <ArrowUpRight
-                                        size={16}
-                                        className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                                    />
-                                </Button>
+                                Visit KeepHours
+                                <ArrowUpRight />
                             </a>
+                        </Button>
+                        <Button
+                            asChild
+                            variant="outline"
+                            className="border-white/60 hover:bg-white hover:text-[#0d1520]"
+                        >
                             <Link href="/blog/keephours-tanstack-start">
-                                <Button
-                                    variant="outline"
-                                    className="group bg-background/70 dark:bg-background/40"
-                                >
-                                    <span>Read the migration story</span>
-                                    <ChevronRight
-                                        size={16}
-                                        className="transition-transform group-hover:translate-x-1"
-                                    />
-                                </Button>
+                                Read the migration story
                             </Link>
+                        </Button>
+                    </div>
+                </div>
+                <div className="flex flex-col justify-between gap-10">
+                    {migrationResults.map((result) => (
+                        <MigrationResult key={result.metric} {...result} />
+                    ))}
+                </div>
+            </div>
+        </section>
+    );
+}
+
+function MigrationResult({ metric, bars }: (typeof migrationResults)[number]) {
+    const longest = Math.max(...bars.map(({ seconds }) => seconds));
+
+    return (
+        <div>
+            <h3 className="mb-3 text-lg">{metric}</h3>
+            <dl className="grid gap-3">
+                {bars.map(({ label, seconds }, index) => (
+                    <div key={label}>
+                        <div className="mb-1 flex justify-between text-[15px] tabular-nums">
+                            <dt className="text-white/75">{label}</dt>
+                            <dd className="font-semibold">{seconds}s</dd>
                         </div>
+                        <div
+                            aria-hidden
+                            className={`bar-grow-on-scroll h-3 rounded-full ${index === 0 ? "bg-white/30" : "bg-[#6cc257]"}`}
+                            style={{ width: `${(seconds / longest) * 100}%` }}
+                        />
                     </div>
-                </div>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 mb-12">
-                <div id="tech-stack">
-                    <SectionHeading>Tech Stack</SectionHeading>
-                    <div className="flex flex-row flex-wrap gap-3 justify-center md:justify-start">
-                        {techStack.map((tech) => (
-                            <Card
-                                key={tech.name}
-                                data-tech={tech.name}
-                                className="flex flex-col items-center justify-center p-4 w-19 sm:w-20"
-                            >
-                                <CardContent className="text-center flex flex-col items-center justify-center p-0">
-                                    <tech.icon />
-                                    <h3 className="text-xs sm:text-sm font-semibold mt-1">
-                                        {tech.name}
-                                    </h3>
-                                </CardContent>
-                            </Card>
-                        ))}
-                    </div>
-                </div>
-                <div id="stats">
-                    <SectionHeading>Stats</SectionHeading>
-                    <div className="flex flex-col">
-                        <Suspense fallback={<HomeStatsSkeleton />}>
-                            <HomeStats />
-                        </Suspense>
-                    </div>
-                </div>
-            </div>
+                ))}
+            </dl>
         </div>
+    );
+}
+
+function LatestPosts() {
+    return (
+        <section>
+            <h2 className="text-3xl">Latest writing</h2>
+            <ul className="mt-6 border-t">
+                {getPublicPosts()
+                    .slice(0, 3)
+                    .map((post) => (
+                        <li key={post.slug} className="border-b">
+                            <Link
+                                href={`/blog/${post.slug}`}
+                                className="group block py-5"
+                            >
+                                <h3 className="text-lg leading-snug decoration-brand decoration-2 underline-offset-4 group-hover:underline">
+                                    {post.title}
+                                </h3>
+                                <time
+                                    dateTime={post.date}
+                                    className="mt-1 block text-[15px] text-muted-foreground"
+                                >
+                                    {formatDate(post.date)}
+                                </time>
+                            </Link>
+                        </li>
+                    ))}
+            </ul>
+            <Button asChild variant="outline" className="mt-8">
+                <Link href="/blog">All posts</Link>
+            </Button>
+        </section>
+    );
+}
+
+function TechStack() {
+    return (
+        <section id="tech-stack">
+            <h2 className="text-3xl">Tech stack</h2>
+            <ul className="mt-6 grid grid-cols-2 border-t sm:grid-cols-3">
+                {getTechStack().map(({ name, icon: Icon }) => (
+                    <li
+                        key={name}
+                        data-tech={name}
+                        className="flex items-center gap-3 border-b py-5 text-lg font-medium"
+                    >
+                        <Icon width={28} height={28} />
+                        {name}
+                    </li>
+                ))}
+            </ul>
+        </section>
     );
 }

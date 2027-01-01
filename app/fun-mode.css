@@ -85,8 +85,7 @@
 
 :root.fun-mode body {
     /* Swap the site's fonts everywhere they're referenced. */
-    --font-inter: var(--font-fun-sans);
-    --font-bricolage: var(--font-fun-sans);
+    --font-archivo: var(--font-fun-sans);
     --font-jetbrains-mono: var(--font-fun-mono);
 
     background-color: var(--background);
@@ -131,15 +130,20 @@
     letter-spacing: -0.01em;
 }
 
-/* The rule next to section headings on the home page becomes a dashed tape. */
-:root.fun-mode main h2 > span[aria-hidden].h-px {
-    height: 5px;
-    border-radius: 999px;
-    background: repeating-linear-gradient(
-        90deg,
-        var(--foreground) 0 12px,
-        transparent 12px 20px
-    );
+/* Bowlby One is wider than Archivo, so the name needs a smaller fit. */
+:root.fun-mode .hero-name {
+    font-size: 24cqw;
+}
+
+@media (width >= 40rem) {
+    :root.fun-mode .hero-name {
+        font-size: 11.4cqw;
+    }
+}
+
+/* The pop shadow has to escape the mask the words rise out of. */
+:root.fun-mode .hero-name > span {
+    clip-path: none;
 }
 
 /* ---------- Navbar ---------- */
@@ -150,7 +154,14 @@
     color: #fff;
 }
 
-:root.fun-mode nav[data-site-nav] a {
+/* The active page gets a lime pill here instead of the dot. */
+:root.fun-mode :is(.nav-dot, .nav-spot) {
+    display: none;
+}
+
+:root.fun-mode nav[data-site-nav] a:not([aria-label]) {
+    height: auto;
+    padding: 0.4rem 0.75rem;
     border: 2px solid transparent;
     border-radius: 999px;
     color: #e6dcff;
@@ -163,13 +174,13 @@
         background-color 0.15s;
 }
 
-:root.fun-mode nav[data-site-nav] a:hover {
+:root.fun-mode nav[data-site-nav] a:not([aria-label], [aria-current]):hover {
     background: rgb(255 255 255 / 0.12);
     color: #fff;
     transform: translateY(-1px);
 }
 
-:root.fun-mode nav[data-site-nav] a.bg-muted {
+:root.fun-mode nav[data-site-nav] a[aria-current]:not([aria-label]) {
     background: var(--fun-lime);
     border-color: var(--fun-ink);
     color: #000;
@@ -182,10 +193,6 @@
 
 :root.fun-mode nav[data-site-nav] [data-slot="button"][data-variant="ghost"]:hover {
     background: rgb(255 255 255 / 0.12);
-}
-
-:root.fun-mode nav[data-site-nav] [data-slot="button"][data-variant="outline"] {
-    box-shadow: 0.2rem 0.2rem 0 0 var(--fun-blurple);
 }
 
 /* ---------- Buttons ---------- */
@@ -251,134 +258,105 @@
 
 /* ---------- Cards & boxes ---------- */
 
-:root.fun-mode
-    :is(
-        [data-slot="card"],
-        main .rounded-xl.border:not([data-slot]),
-        main .rounded-2xl.border:not([data-slot]),
-        main .rounded-lg.border:not([data-slot])
-    ) {
+:root.fun-mode main .rounded-xl.border {
     border: 3px solid var(--fun-ink);
     border-radius: 0.75rem;
     box-shadow: var(--fun-shadow-md);
 }
 
-:root.fun-mode a:has(> [data-slot="card"]) > [data-slot="card"],
-:root.fun-mode a[data-slot="card"] {
-    transition:
-        transform 0.2s var(--fun-ease),
-        box-shadow 0.2s var(--fun-ease);
-}
-
-:root.fun-mode a:hover > [data-slot="card"],
-:root.fun-mode a[data-slot="card"]:hover {
-    transform: translate(-3px, -3px) rotate(-0.4deg);
-    box-shadow: var(--fun-shadow-lg);
-}
-
 /* Home: tech stack tiles become a tilted, multi-color sticker sheet. */
-:root.fun-mode #tech-stack [data-slot="card"] {
+:root.fun-mode #tech-stack ul {
+    gap: 0.9rem;
+    border: 0;
+}
+
+:root.fun-mode #tech-stack li {
+    padding: 0.85rem;
+    border: 3px solid var(--fun-ink);
+    border-radius: 0.75rem;
+    box-shadow: var(--fun-shadow-sm);
     color: #000;
+    font-size: 1rem;
+    font-weight: 700;
     transition: transform 0.2s var(--fun-ease);
 }
 
-:root.fun-mode #tech-stack [data-slot="card"] :is(h3, p) {
-    color: #000;
-}
-
-:root.fun-mode #tech-stack [data-slot="card"]:nth-child(5n + 1) {
+:root.fun-mode #tech-stack li:nth-child(5n + 1) {
     background: var(--fun-lime);
     rotate: -3deg;
 }
-:root.fun-mode #tech-stack [data-slot="card"]:nth-child(5n + 2) {
+:root.fun-mode #tech-stack li:nth-child(5n + 2) {
     background: var(--fun-pink);
     rotate: 2deg;
 }
-:root.fun-mode #tech-stack [data-slot="card"]:nth-child(5n + 3) {
+:root.fun-mode #tech-stack li:nth-child(5n + 3) {
     background: var(--fun-yellow);
     rotate: -1.5deg;
 }
-:root.fun-mode #tech-stack [data-slot="card"]:nth-child(5n + 4) {
+:root.fun-mode #tech-stack li:nth-child(5n + 4) {
     background: #fff;
     rotate: 3deg;
 }
-:root.fun-mode #tech-stack [data-slot="card"]:nth-child(5n + 5) {
+:root.fun-mode #tech-stack li:nth-child(5n + 5) {
     background: #b9a6ff;
     rotate: -2deg;
 }
 
 /* Claude's orange logo disappears on pink, so its tile goes deep violet. */
-:root.fun-mode #tech-stack [data-slot="card"][data-tech="Claude"] {
+:root.fun-mode #tech-stack li[data-tech="Claude"] {
     background: var(--fun-violet);
-}
-:root.fun-mode #tech-stack [data-slot="card"][data-tech="Claude"] h3 {
     color: #fff;
 }
 
-:root.fun-mode #tech-stack [data-slot="card"]:hover {
+:root.fun-mode #tech-stack li:hover {
     rotate: 0deg;
     transform: scale(1.08);
 }
 
-/* Tight tile labels: Rubik runs a little wider than Inter. */
-:root.fun-mode #tech-stack [data-slot="card"] h3 {
-    font-size: 0.75rem;
-    letter-spacing: -0.02em;
+/* The year of commits picks up the blurple instead of the hero's pink. */
+:root.fun-mode .dot-grow {
+    fill: var(--fun-blurple);
 }
 
-/* Home: contribution heat map swaps GitHub green for the fun palette. */
-:root.fun-mode #stats .bg-gray-200 {
-    background: var(--muted);
-}
-:root.fun-mode #stats .bg-green-300 {
-    background: #c9bbff;
-}
-:root.fun-mode #stats .bg-green-500 {
-    background: #9b80ff;
-}
-:root.fun-mode #stats .bg-green-700 {
+/* Experience: chunky outlined bars. */
+:root.fun-mode [data-career-chart] .bar-grow {
+    border: 3px solid var(--fun-ink);
     background: var(--fun-blurple);
 }
-:root.fun-mode #stats .bg-green-800 {
+
+:root.fun-mode [data-career-chart] .bar-grow.bg-brand {
     background: var(--fun-lime);
+}
+
+/* The contact band stays pink with black type in both themes. */
+:root.fun-mode [data-contact-band] {
+    border-block: 3px solid var(--fun-ink);
+}
+
+:root.fun-mode main [data-contact-band] h2 {
+    color: #000;
 }
 
 /* Home: the featured project panel goes full lime. */
-:root.fun-mode #featured-project > div {
+:root.fun-mode #featured-project {
+    border-block: 3px solid var(--fun-ink);
     background: var(--fun-lime);
+}
+
+:root.fun-mode #featured-project :is(p, h3, dt, dd) {
     color: #000;
 }
 
-:root.fun-mode #featured-project > div p {
-    color: #111;
-}
-
-:root.fun-mode #featured-project > div img {
+:root.fun-mode #featured-project img {
     filter: brightness(0);
 }
 
-/* ---------- Badges, inputs, misc controls ---------- */
-
-:root.fun-mode [data-slot="badge"] {
-    height: auto;
-    padding: 0.15rem 0.6rem;
+:root.fun-mode #featured-project .bar-grow-on-scroll {
     border: 2px solid var(--fun-ink);
-    border-radius: 999px;
-    background: var(--fun-yellow);
-    color: #000;
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+    background: var(--fun-violet);
 }
 
-:root.fun-mode [data-slot="badge"]:nth-child(3n + 2) {
-    background: var(--fun-lime);
-}
-
-:root.fun-mode [data-slot="badge"]:nth-child(3n) {
-    background: var(--fun-pink);
-}
+/* ---------- Inputs, misc controls ---------- */
 
 :root.fun-mode :is([data-slot="input"], [data-slot="textarea"], main select) {
     border: 3px solid var(--fun-ink);
@@ -403,15 +381,6 @@
     color: #fff;
 }
 
-:root.fun-mode [data-slot="separator"] {
-    background: var(--fun-ink);
-    height: 3px;
-}
-
-:root.fun-mode.dark [data-slot="separator"] {
-    background: var(--fun-blurple);
-}
-
 /* ---------- Dialogs, popovers, tooltips ---------- */
 
 :root.fun-mode [data-slot="dialog-overlay"] {
@@ -424,7 +393,7 @@
     box-shadow: var(--fun-shadow-lg);
 }
 
-:root.fun-mode :is([data-slot="tooltip-content"], [data-slot="hover-card-content"]) {
+:root.fun-mode [data-slot="tooltip-content"] {
     border: 2px solid var(--fun-ink);
     box-shadow: var(--fun-shadow-sm);
 }
@@ -485,9 +454,7 @@
 /* ---------- Footer: deep purple slab with a skewed top edge ---------- */
 
 :root.fun-mode footer {
-    margin-top: 3rem;
     padding-top: 2.25rem;
-    border-top: 0;
     background: var(--fun-deep);
     color: #fff;
     clip-path: polygon(0 2.25rem, 100% 0, 100% 100%, 0 100%);
@@ -765,9 +732,14 @@
         font-size: 0.65rem;
     }
 
-    :root.fun-mode nav[data-site-nav] a {
-        font-size: 11px;
-        letter-spacing: 0.01em;
+    :root.fun-mode nav[data-site-nav] a:not([aria-label]) {
+        padding-inline: 0.35rem;
+        font-size: 10px;
+        letter-spacing: 0;
+    }
+
+    :root.fun-mode main [data-contact-band] h2 {
+        font-size: 1.5rem;
     }
 }
 
@@ -800,7 +772,7 @@
     background: #fff;
     color: var(--fun-violet);
     box-shadow: 0.6rem 0.6rem 0 0 var(--fun-blurple);
-    font-family: var(--font-fun-sans), var(--font-inter), sans-serif;
+    font-family: var(--font-fun-sans), var(--font-archivo), sans-serif;
     padding: 2rem 1.75rem 1.5rem;
 }
 
@@ -938,7 +910,7 @@
     }
 
     :root.fun-mode
-        :is([data-slot="button"], [data-slot="card"], #tech-stack [data-slot="card"]):hover,
+        :is([data-slot="button"], #tech-stack li):hover,
     .fun-exit:hover,
     .fun-invite__button:hover {
         transform: none;

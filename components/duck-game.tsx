@@ -12,6 +12,7 @@ const JUMP_VELOCITY = -0.6;
 const START_SPEED = 0.3;
 const MAX_SPEED = 0.65;
 const RESTART_COOLDOWN_MS = 400;
+const BRAND_COLOR = "#fc701f";
 const HIGH_SCORE_KEY = "duck-game-high-score";
 
 type Obstacle = { x: number; width: number; height: number };
@@ -117,7 +118,8 @@ export function DuckGame() {
                 context.fillRect(x, GROUND_Y + 8, 12, 1);
             }
 
-            context.globalAlpha = 0.75;
+            context.globalAlpha = 1;
+            context.fillStyle = BRAND_COLOR;
             for (const obstacle of obstacles) {
                 context.beginPath();
                 context.roundRect(
@@ -130,7 +132,7 @@ export function DuckGame() {
                 context.fill();
             }
 
-            context.globalAlpha = 1;
+            context.fillStyle = color;
             if (duckImage.complete) {
                 context.save();
                 context.translate(DUCK_X + DUCK_SIZE, duckY);
@@ -197,7 +199,7 @@ export function DuckGame() {
             ref={canvasRef}
             tabIndex={0}
             aria-label="Duck jumping game. Press space or tap to jump over obstacles."
-            className="aspect-10/3 w-full max-w-xl cursor-pointer touch-manipulation select-none rounded-xl border outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="aspect-10/3 w-full max-w-4xl cursor-pointer touch-manipulation select-none rounded-xl border"
         />
     );
 }

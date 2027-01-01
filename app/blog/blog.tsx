@@ -1,45 +1,28 @@
 "use client";
-import { useEffect, useRef, useMemo } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
-import type { Slug } from "@/posts/blog-list";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
 import { Search } from "lucide-react";
 import { useQueryState } from "nuqs";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { formatDate } from "@/lib/utils";
+import type { Slug } from "@/posts/blog-list";
 
-function formatDate(dateString: string) {
-    const [year, month, day] = dateString.split("-").map(Number);
-    return new Date(year, month - 1, day).toLocaleDateString("en-US", {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-    });
-}
+const getYear = (date: string) => date.slice(0, 4);
 
-interface BlogPageProps {
-    posts: Slug[];
-}
-
-export default function BlogPage({ posts }: BlogPageProps) {
+export default function BlogPage({ posts }: { posts: Slug[] }) {
     const searchInputRef = useRef<HTMLInputElement>(null);
     const [searchTerm, setSearchTerm] = useQueryState("search", {
         defaultValue: "",
         clearOnDefault: true,
     });
 
-    const filteredPosts = useMemo(() => {
-        const lowerSearchTerm = searchTerm?.toLowerCase();
-        if (!lowerSearchTerm || lowerSearchTerm.length === 0) {
-            return posts.filter((post) => post.hidden === false);
-        }
-        return posts.filter(
-            (post) =>
-                (post.title.toLowerCase().includes(lowerSearchTerm) ||
-                    post.description.toLowerCase().includes(lowerSearchTerm) ||
-                    post.slug.toLowerCase().includes(lowerSearchTerm)) &&
-                post.hidden === false,
-        );
-    }, [posts, searchTerm]);
+    const matchingPosts = posts.filter(({ title, description, slug }) =>
+        `${title}\n${description}\n${slug}`
+            .toLowerCase()
+            .includes(searchTerm.toLowerCase()),
+    );
+    const years = [...new Set(matchingPosts.map(({ date }) => getYear(date)))];
 
     useEffect(() => {
         const handleKeyDown = (event: KeyboardEvent) => {
@@ -62,65 +45,87 @@ export default function BlogPage({ posts }: BlogPageProps) {
     }, []);
 
     return (
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-            <div className="mb-10 text-center">
-                <h1 className="text-4xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.05] mb-3">Blog</h1>
-                <p className="text-lg text-muted-foreground mb-8">
-                    Insights, lessons, and discoveries from my projects and
-                    interests.
-                </p>
-                <div className="relative text-left">
-                    <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+        <div className="mx-auto max-w-7xl px-4 pt-14 pb-20 sm:px-8 sm:pt-20 sm:pb-28">
+            <div className="mb-14 flex flex-wrap items-end justify-between gap-x-16 gap-y-8 sm:mb-20">
+                <div>
+                    <h1 className="page-title">Blog</h1>
+                    <p className="mt-5 max-w-xl text-xl text-muted-foreground">
+                        Insights, lessons, and discoveries from my projects and
+                        interests.
+                    </p>
+                </div>
+                <div className="relative w-full sm:w-80">
+                    <Search className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted-foreground" />
                     <Input
-                        type="text"
-                        placeholder="Search posts..."
-                        value={searchTerm ?? ""}
+                        type="search"
+                        aria-label="Search posts"
+                        placeholder="Search posts"
+                        value={searchTerm}
                         ref={searchInputRef}
-                        onChange={(e) => setSearchTerm(e.target.value)}
-                        className="h-10 pl-9"
+                        onChange={(event) => setSearchTerm(event.target.value)}
+                        className="pl-12"
                     />
                 </div>
             </div>
-            <div className="divide-y divide-border border-t">
-                {filteredPosts.length > 0 ? (
-                    filteredPosts.map((post) => (
-                        <Link
-                            key={post.slug}
-                            href={`/blog/${post.slug}`}
-                            className="group block py-5"
-                        >
-                            <article>
-                                <div className="flex items-baseline justify-between gap-4 mb-1">
-                                    <h2 className="text-lg font-bold tracking-tight group-hover:text-brand transition-colors">
-                                        {post.title}
-                                    </h2>
-                                    <time
-                                        dateTime={post.date}
-                                        className="text-sm text-muted-foreground shrink-0"
-                                    >
-                                        {formatDate(post.date)}
-                                    </time>
-                                </div>
-                                <p className="text-sm text-muted-foreground leading-relaxed">
-                                    {post.description}
-                                </p>
-                            </article>
-                        </Link>
-                    ))
-                ) : (
-                    <div className="text-center text-muted-foreground py-12">
-                        <p>No posts found.</p>
-                        <Button
-                            className="mt-4"
-                            variant="secondary"
-                            size="sm"
-                            onClick={() => setSearchTerm("")}
-                        >
-                            View All Posts
-                        </Button>
-                    </div>
-                )}
-            </div>
+            {years.map((year) => (
+                <section
+                    key={year}
+                    className="grid gap-x-16 border-t pt-6 pb-14 last:pb-0 lg:grid-cols-12"
+                >
+                    <h2 className="mb-2 text-4xl leading-none font-extrabold tabular-nums lg:sticky lg:top-24 lg:col-span-3 lg:self-start lg:text-5xl">
+                        {year}
+                    </h2>
+                    <ul className="divide-y lg:col-span-9 lg:-mt-6">
+                        {matchingPosts
+                            .filter(({ date }) => getYear(date) === year)
+                            .map((post) => (
+                                <PostLink key={post.slug} post={post} />
+                            ))}
+                    </ul>
+                </section>
+            ))}
+            {matchingPosts.length === 0 && (
+                <div className="border-t pt-10">
+                    <p className="text-xl">No posts found.</p>
+                    <Button
+                        className="mt-6"
+                        variant="outline"
+                        onClick={() => setSearchTerm("")}
+                    >
+                        View all posts
+                    </Button>
+                </div>
+            )}
         </div>
+    );
+}
+
+function PostLink({ post }: { post: Slug }) {
+    return (
+        <li>
+            <Link
+                href={`/blog/${post.slug}`}
+                className="group grid gap-x-10 gap-y-1 py-6 sm:grid-cols-[1fr_auto]"
+            >
+                <h3 className="text-xl leading-snug sm:text-2xl">
+                    <span className="inline-block transition-transform duration-300 motion-safe:group-hover:translate-x-5">
+                        <span
+                            aria-hidden
+                            className="absolute top-[0.45em] -left-5 size-2.5 scale-0 rounded-full bg-brand transition-transform duration-300 group-hover:scale-100 motion-reduce:hidden"
+                        />
+                        {post.title}
+                    </span>
+                </h3>
+                <time
+                    dateTime={post.date}
+                    className="text-[15px] text-muted-foreground sm:pt-1.5"
+                >
+                    {formatDate(post.date, { year: undefined })}
+                </time>
+                <p className="max-w-[60ch] text-[17px] leading-relaxed text-muted-foreground">
+                    {post.description}
+                </p>
+            </Link>
+        </li>
     );
 }

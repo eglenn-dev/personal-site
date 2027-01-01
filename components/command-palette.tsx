@@ -24,7 +24,8 @@ import {
     Sun,
     ExternalLink,
 } from "lucide-react";
-import { GithubIcon, LinkedInIcon, XIcon } from "@/lib/icons";
+import { revealTheme } from "@/lib/reveal-theme";
+import { SOCIALS } from "@/lib/socials";
 import type { Project } from "@/lib/types";
 import type { Slug } from "@/posts/blog-list";
 
@@ -36,23 +37,7 @@ const navItems = [
     { href: "/contact", label: "Contact", icon: Mail },
 ];
 
-const externalLinks = [
-    {
-        href: "https://github.com/eglenn-dev",
-        label: "GitHub",
-        icon: GithubIcon,
-    },
-    {
-        href: "https://linkedin.com/in/eglenn-dev",
-        label: "LinkedIn",
-        icon: LinkedInIcon,
-    },
-    {
-        href: "https://x.com/eglenn_dev",
-        label: "X",
-        icon: XIcon,
-    },
-];
+export const OPEN_COMMAND_PALETTE = "open-command-palette";
 
 interface CommandPaletteProps {
     posts: Slug[];
@@ -74,8 +59,14 @@ export function CommandPalette({ posts, projects }: CommandPaletteProps) {
             }
         };
 
+        const handleOpen = () => setOpen(true);
+
         window.addEventListener("keydown", handleKeyDown);
-        return () => window.removeEventListener("keydown", handleKeyDown);
+        window.addEventListener(OPEN_COMMAND_PALETTE, handleOpen);
+        return () => {
+            window.removeEventListener("keydown", handleKeyDown);
+            window.removeEventListener(OPEN_COMMAND_PALETTE, handleOpen);
+        };
     }, []);
 
     const handleNavigate = useCallback(
@@ -93,8 +84,8 @@ export function CommandPalette({ posts, projects }: CommandPaletteProps) {
 
     const handleThemeToggle = useCallback(() => {
         const newTheme = resolvedTheme === "dark" ? "light" : "dark";
-        setTheme(newTheme);
         setOpen(false);
+        revealTheme(() => setTheme(newTheme));
         toast.success(`Switched to ${newTheme} mode`);
     }, [resolvedTheme, setTheme]);
 
@@ -193,15 +184,15 @@ export function CommandPalette({ posts, projects }: CommandPaletteProps) {
                 <CommandSeparator />
 
                 <CommandGroup heading="External Links">
-                    {externalLinks.map((link) => (
+                    {SOCIALS.map(({ name, href, Icon }) => (
                         <CommandItem
-                            key={link.href}
-                            onSelect={() => handleExternalLink(link.href)}
+                            key={href}
+                            onSelect={() => handleExternalLink(href)}
                         >
                             <span className="mr-2">
-                                <link.icon width={16} height={16} />
+                                <Icon width={16} height={16} />
                             </span>
-                            <span>{link.label}</span>
+                            <span>{name}</span>
                             <CommandShortcut>
                                 <ExternalLink />
                             </CommandShortcut>

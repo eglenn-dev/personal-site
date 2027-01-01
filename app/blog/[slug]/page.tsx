@@ -3,7 +3,6 @@ import { getAllSlugs, getPost } from "@/posts/blog-list";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronLeft } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { CopyUrlButton } from "@/components/copy-url-button";
 import { TextHighlightButton } from "@/components/text-highlight-button";
 import { BlogPostingJsonLd, BreadcrumbJsonLd } from "@/components/json-ld";
@@ -13,7 +12,6 @@ import {
 } from "@/components/table-of-contents";
 import { getPostHeadings } from "@/lib/post-headings";
 import { SITE_URL, SITE_NAME, TWITTER_HANDLE } from "@/lib/site-config";
-import { cn } from "@/lib/utils";
 
 export default async function Page({
     params,
@@ -48,35 +46,26 @@ export default async function Page({
                     },
                 ]}
             />
-            <div
-                className={cn(
-                    "max-w-4xl mx-auto px-4 sm:px-6 py-8",
-                    showTableOfContents &&
-                        "xl:max-w-6xl xl:grid xl:grid-cols-[minmax(0,1fr)_14rem] xl:gap-12",
-                )}
-            >
-                <article className="min-w-0">
-                    <div className="mb-8 flex items-center justify-between">
-                        <Link href="/blog" className="group">
-                            <Button variant="outline" className="mb-1 -ml-2">
-                                <ChevronLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
-                                <span>Back</span>
-                            </Button>
+            <div className="mx-auto grid max-w-7xl gap-x-16 px-4 pt-6 pb-20 sm:px-8 sm:pb-28 xl:grid-cols-[minmax(0,44rem)_1fr]">
+                <article className="mx-auto w-full max-w-176 min-w-0">
+                    <div className="flex items-center justify-between">
+                        <Link
+                            href="/blog"
+                            className="group -ml-1 flex items-center gap-1 py-3 text-[15px] font-medium text-muted-foreground transition-colors hover:text-foreground"
+                        >
+                            <ChevronLeft className="size-5 transition-transform group-hover:-translate-x-0.5" />
+                            All posts
                         </Link>
                         <CopyUrlButton />
                     </div>
                     {showTableOfContents && (
-                        <div className="xl:hidden">
-                            <MobileTableOfContents headings={headings} />
-                        </div>
+                        <MobileTableOfContents headings={headings} />
                     )}
-                    <div className="prose prose-lg dark:prose-invert max-w-none">
-                        <post.Component />
-                    </div>
+                    <post.Component />
                     <TextHighlightButton />
                 </article>
                 {showTableOfContents && (
-                    <aside className="hidden xl:block">
+                    <aside className="hidden pt-24 xl:block">
                         <TableOfContents headings={headings} />
                     </aside>
                 )}
