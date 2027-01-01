@@ -54,14 +54,14 @@ test.describe("search", () => {
         page,
     }) => {
         await page.goto("/blog");
-        const total = await postLinks(page).count();
+        await expect(postLinks(page)).toHaveCount(publicPosts.length);
         const title = await postLinks(page)
             .last()
             .getByRole("heading")
             .innerText();
 
         await searchBox(page).fill(title.toUpperCase());
-        await expect(postLinks(page)).not.toHaveCount(total);
+        await expect(postLinks(page)).not.toHaveCount(publicPosts.length);
         await expect(
             page.getByRole("heading", { name: title, exact: true }),
         ).toBeVisible();
@@ -78,13 +78,13 @@ test.describe("search", () => {
 
     test("can be reset when nothing matches", async ({ page }) => {
         await page.goto("/blog");
-        const total = await postLinks(page).count();
+        await expect(postLinks(page)).toHaveCount(publicPosts.length);
 
         await searchBox(page).fill("no post will ever match this");
         await expect(page.getByText("No posts found.")).toBeVisible();
 
         await page.getByRole("button", { name: "View All Posts" }).click();
-        await expect(postLinks(page)).toHaveCount(total);
+        await expect(postLinks(page)).toHaveCount(publicPosts.length);
         await expect(searchBox(page)).toHaveValue("");
         await expect(page).toHaveURL("/blog");
     });
