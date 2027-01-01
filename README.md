@@ -50,6 +50,17 @@
 
 5. Open your browser and go to `http://localhost:3000`.
 
+## Testing
+
+End-to-end tests run with [Playwright](https://playwright.dev) against a production build. reCAPTCHA, Resend, GitHub, and weather requests are mocked, so no API keys are needed and no email is sent.
+
+```bash
+bunx playwright install chromium # first time only
+bun run test:e2e
+```
+
+They also run in GitHub Actions on every pull request and push to `main`.
+
 ---
 
 <div align="center">
