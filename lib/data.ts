@@ -1,18 +1,9 @@
-import {
-    PythonIcon,
-    TypeScriptIcon,
-    ReactIcon,
-    PostgresIcon,
-    MongoIcon,
-    NextjsIcon,
-    PrismaIcon,
-    TanstackIcon,
-    FastApiIcon,
-    GcpIcon,
-    AwsIcon,
-    ClaudeIcon,
-} from "./icons";
-import type { Project, Experience, ExperienceLogo, TechStack } from "./types";
+import type {
+    Project,
+    Experience,
+    ExperienceLogo,
+    SelectedWork,
+} from "./types";
 
 export function getProjects(): Project[] {
     return [
@@ -217,19 +208,45 @@ export function getExperiences(): Experience[] {
     ];
 }
 
-export function getTechStack(): TechStack[] {
+// Shown on the home page. KeepHours has its own featured card there.
+export function getSelectedWork(): SelectedWork[] {
     return [
-        { name: "TypeScript", icon: TypeScriptIcon },
-        { name: "Python", icon: PythonIcon },
-        { name: "React", icon: ReactIcon },
-        { name: "FastAPI", icon: FastApiIcon },
-        { name: "Next.js", icon: NextjsIcon },
-        { name: "TanStack", icon: TanstackIcon },
-        { name: "Postgres", icon: PostgresIcon },
-        { name: "Prisma", icon: PrismaIcon },
-        { name: "MongoDB", icon: MongoIcon },
-        { name: "GCP", icon: GcpIcon },
-        { name: "AWS", icon: AwsIcon },
-        { name: "Claude", icon: ClaudeIcon },
+        {
+            name: "Medical order platform",
+            role: "Lead engineer, DataThink",
+            details: [
+                {
+                    label: "Problem",
+                    text: "Each medical practice needs its own storefront, with order and shipment fulfillment running behind it.",
+                },
+                {
+                    label: "Owned",
+                    text: "The storefronts, fulfillment, and the services behind them, plus a HIPAA/PCI-compliant calling and texting system I designed and built from scratch.",
+                },
+                {
+                    label: "Result",
+                    text: "11,000 orders processed across 115 practices.",
+                },
+            ],
+        },
+        {
+            name: "Ember",
+            role: "Lead software engineer, via DataThink",
+            details: [
+                {
+                    label: "Problem",
+                    text: "People facing serious illness need a companion they can talk to, grounded in clinical sources.",
+                },
+                {
+                    label: "Owned",
+                    text: "Technical direction, architecture, and delivery, including the pipeline that turns clinical documents into searchable context and resumes after failures.",
+                },
+                {
+                    label: "Now",
+                    text: "Moving from a third-party chatbot vendor to Ember's own platform.",
+                },
+            ],
+            link: "https://emberhealth.ai",
+        },
     ];
 }

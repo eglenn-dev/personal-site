@@ -8,11 +8,18 @@ import {
     XIcon,
 } from "@/lib/icons";
 import { Button } from "@/components/ui/button";
-import { getTechStack } from "@/lib/data";
+import { getSelectedWork } from "@/lib/data";
 import { getLatestPost } from "@/posts/blog-list";
-import { Card, CardContent } from "@/components/ui/card";
+import {
+    Card,
+    CardAction,
+    CardContent,
+    CardDescription,
+    CardHeader,
+    CardTitle,
+} from "@/components/ui/card";
 import { ArrowRight, ArrowUpRight, ChevronRight } from "lucide-react";
-import { Suspense } from "react";
+import { Fragment, Suspense } from "react";
 import { HomeStats, HomeStatsSkeleton } from "@/components/home-stats";
 import Link from "next/link";
 import Image from "next/image";
@@ -27,7 +34,7 @@ function SectionHeading({ children }: { children: React.ReactNode }) {
 }
 
 export default async function Home() {
-    const techStack = getTechStack();
+    const selectedWork = getSelectedWork();
     const latestPost = getLatestPost();
 
     return (
@@ -60,6 +67,11 @@ export default async function Home() {
                             />
                             DataThink
                         </a>
+                    </p>
+                    <p className="max-w-xl text-lg leading-relaxed text-pretty">
+                        I lead engineering on healthcare software: an order
+                        platform serving 115 medical practices, and Ember, an AI
+                        companion for people facing serious illness.
                     </p>
                     <div className="flex flex-row gap-3 mt-1">
                         <Link href="/projects">
@@ -130,11 +142,12 @@ export default async function Home() {
                             </div>
                         </div>
                         <p className="text-base leading-relaxed text-zinc-800 dark:text-foreground mt-3 mb-4">
-                            Time tracking, invoicing, and expenses for
-                            contractors, built at DataThink. It&apos;s a PWA and
-                            has an MCP server, so AI agents can log time
-                            directly. We recently moved it from Next.js to
-                            TanStack Start.
+                            DataThink&apos;s time tracking, invoicing, and
+                            expenses app for contractors, where I&apos;m the
+                            primary engineer. It has an MCP server, so AI agents
+                            can log time directly, and our recent move from
+                            Next.js to TanStack Start brought cold starts down
+                            to about 0.6s.
                         </p>
                         <div className="flex flex-row flex-wrap gap-2">
                             <a
@@ -169,29 +182,69 @@ export default async function Home() {
                     </div>
                 </div>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 mb-12">
-                <div id="tech-stack">
-                    <SectionHeading>Tech Stack</SectionHeading>
-                    <div className="flex flex-row flex-wrap gap-3 justify-center md:justify-start">
-                        {techStack.map((tech) => (
-                            <Card
-                                key={tech.name}
-                                data-tech={tech.name}
-                                className="flex flex-col items-center justify-center p-4 w-19 sm:w-20"
-                            >
-                                <CardContent className="text-center flex flex-col items-center justify-center p-0">
-                                    <tech.icon />
-                                    <h3 className="text-xs sm:text-sm font-semibold mt-1">
-                                        {tech.name}
-                                    </h3>
+            <div className="flex flex-col gap-16 mb-12">
+                <div id="selected-work">
+                    <SectionHeading>Selected Work</SectionHeading>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        {selectedWork.map((work) => (
+                            <Card key={work.name}>
+                                <CardHeader>
+                                    <CardTitle>
+                                        <h3 className="text-lg font-bold">
+                                            {work.name}
+                                        </h3>
+                                    </CardTitle>
+                                    <CardDescription>
+                                        {work.role}
+                                    </CardDescription>
+                                    {work.link && (
+                                        <CardAction>
+                                            <a
+                                                href={work.link}
+                                                target="_blank"
+                                                rel="noreferrer"
+                                                className="inline-flex items-center gap-1 font-medium underline-offset-4 hover:underline"
+                                            >
+                                                Visit
+                                                <span className="sr-only">
+                                                    {work.name}
+                                                </span>
+                                                <ArrowUpRight size={16} />
+                                            </a>
+                                        </CardAction>
+                                    )}
+                                </CardHeader>
+                                <CardContent>
+                                    <dl className="grid gap-x-4 gap-y-1 leading-relaxed sm:grid-cols-[4.5rem_1fr] sm:gap-y-2.5">
+                                        {work.details.map((detail) => (
+                                            <Fragment key={detail.label}>
+                                                <dt className="font-semibold">
+                                                    {detail.label}
+                                                </dt>
+                                                <dd className="mb-2 text-muted-foreground sm:mb-0">
+                                                    {detail.text}
+                                                </dd>
+                                            </Fragment>
+                                        ))}
+                                    </dl>
                                 </CardContent>
                             </Card>
                         ))}
                     </div>
+                    <Link
+                        href="/experience"
+                        className="group mt-5 inline-flex items-center gap-1 text-sm font-medium underline-offset-4 hover:underline"
+                    >
+                        More in my experience
+                        <ArrowRight
+                            size={16}
+                            className="transition-transform group-hover:translate-x-1"
+                        />
+                    </Link>
                 </div>
                 <div id="stats">
                     <SectionHeading>Stats</SectionHeading>
-                    <div className="flex flex-col">
+                    <div className="flex w-fit max-w-full flex-col">
                         <Suspense fallback={<HomeStatsSkeleton />}>
                             <HomeStats />
                         </Suspense>

@@ -40,7 +40,9 @@ export interface Experience {
     responsibilities?: string[];
 }
 
-export interface TechStack {
+export interface SelectedWork {
     name: string;
-    icon: React.ComponentType;
+    role: string;
+    details: { label: string; text: string }[];
+    link?: string;
 }

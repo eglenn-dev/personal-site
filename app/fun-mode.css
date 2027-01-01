@@ -276,56 +276,6 @@
     box-shadow: var(--fun-shadow-lg);
 }
 
-/* Home: tech stack tiles become a tilted, multi-color sticker sheet. */
-:root.fun-mode #tech-stack [data-slot="card"] {
-    color: #000;
-    transition: transform 0.2s var(--fun-ease);
-}
-
-:root.fun-mode #tech-stack [data-slot="card"] :is(h3, p) {
-    color: #000;
-}
-
-:root.fun-mode #tech-stack [data-slot="card"]:nth-child(5n + 1) {
-    background: var(--fun-lime);
-    rotate: -3deg;
-}
-:root.fun-mode #tech-stack [data-slot="card"]:nth-child(5n + 2) {
-    background: var(--fun-pink);
-    rotate: 2deg;
-}
-:root.fun-mode #tech-stack [data-slot="card"]:nth-child(5n + 3) {
-    background: var(--fun-yellow);
-    rotate: -1.5deg;
-}
-:root.fun-mode #tech-stack [data-slot="card"]:nth-child(5n + 4) {
-    background: #fff;
-    rotate: 3deg;
-}
-:root.fun-mode #tech-stack [data-slot="card"]:nth-child(5n + 5) {
-    background: #b9a6ff;
-    rotate: -2deg;
-}
-
-/* Claude's orange logo disappears on pink, so its tile goes deep violet. */
-:root.fun-mode #tech-stack [data-slot="card"][data-tech="Claude"] {
-    background: var(--fun-violet);
-}
-:root.fun-mode #tech-stack [data-slot="card"][data-tech="Claude"] h3 {
-    color: #fff;
-}
-
-:root.fun-mode #tech-stack [data-slot="card"]:hover {
-    rotate: 0deg;
-    transform: scale(1.08);
-}
-
-/* Tight tile labels: Rubik runs a little wider than Inter. */
-:root.fun-mode #tech-stack [data-slot="card"] h3 {
-    font-size: 0.75rem;
-    letter-spacing: -0.02em;
-}
-
 /* Home: contribution heat map swaps GitHub green for the fun palette. */
 :root.fun-mode #stats .bg-gray-200 {
     background: var(--muted);
@@ -938,7 +888,7 @@
     }
 
     :root.fun-mode
-        :is([data-slot="button"], [data-slot="card"], #tech-stack [data-slot="card"]):hover,
+        :is([data-slot="button"], [data-slot="card"]):hover,
     .fun-exit:hover,
     .fun-invite__button:hover {
         transform: none;
