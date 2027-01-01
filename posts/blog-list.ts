@@ -9,9 +9,7 @@ import PrDashboard from "./pr-dashboard.mdx";
 import LegrandeHealth from "./legrande-health.mdx";
 import GitRewind from "./git-rewind.mdx";
 import BibleSearch from "./bible-search.mdx";
-import MyStack from "./my-stack.mdx";
 import McKayDbSearch from "./mckay-db-search.mdx";
-import GeminiTicTacToe from "./gemini-tic-tac-toe.mdx";
 import Resumly from "./resumly.mdx";
 import PromptEngineeringResumly from "./prompt-engineering-resumly.mdx";
 import ResumlyLaunch from "./resumly-launch.mdx";
@@ -113,14 +111,6 @@ const posts: (Slug & { Component: MDXContent })[] = [
         hidden: false,
     },
     {
-        slug: "my-stack",
-        Component: MyStack,
-        title: "My Stack",
-        description: "A list of the tools I use to build my projects.",
-        date: "2025-07-25",
-        hidden: false,
-    },
-    {
         slug: "mckay-db-search",
         Component: McKayDbSearch,
         title: "McKay Library AI Database Search",
@@ -128,15 +118,6 @@ const posts: (Slug & { Component: MDXContent })[] = [
             "Building a database search tool for the McKay Library using AI.",
         date: "2025-07-21",
         hidden: true,
-    },
-    {
-        slug: "gemini-tic-tac-toe",
-        Component: GeminiTicTacToe,
-        title: "Vibe Coding with Gemini",
-        description:
-            "Building Tic Tac Toe with The Gemini CLI, and analyzing the results.",
-        date: "2025-07-16",
-        hidden: false,
     },
     {
         slug: "resumly",
