@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import { flushSync } from "react-dom";
 import Script from "next/script";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -44,6 +45,9 @@ export default function ContactForm() {
 
     async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();
+        // Remove the old error right away, so that if this attempt also fails
+        // the alert is inserted again and screen readers can announce it.
+        flushSync(() => setError(false));
         setIsSubmitting(true);
         setSubmitSuccess(false);
         const formData = new FormData(e.target as HTMLFormElement);
@@ -61,7 +65,6 @@ export default function ContactForm() {
         const failWithError = () => {
             setError(true);
             setIsSubmitting(false);
-            setTimeout(() => setError(false), 5000);
         };
 
         if (!captcha || !siteKey) {
@@ -105,17 +108,6 @@ export default function ContactForm() {
         setIsSubmitting(false);
         setSubmitSuccess(true);
         sessionStorage.setItem("contactFormSuccess", "true");
-    }
-
-    if (error) {
-        return (
-            <div>
-                <p className="text-red-600 mt-4">
-                    An error occurred while sending your message. Please try
-                    again later.
-                </p>
-            </div>
-        );
     }
 
     if (submitSuccess) {
@@ -249,6 +241,12 @@ export default function ContactForm() {
                     </DialogContent>
                 </Dialog>
             </div>
+            {error && (
+                <p role="alert" className="text-red-600">
+                    An error occurred while sending your message. Please try
+                    again later.
+                </p>
+            )}
             <Button type="submit" disabled={isSubmitting}>
                 {isSubmitting ? "Sending..." : "Send Message"}
             </Button>
